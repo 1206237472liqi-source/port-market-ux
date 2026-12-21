@@ -1,58 +1,212 @@
 /* ==========================================================================
-   PORT MARKET · 航海游戏 1.0 — Interactive Story & Audio-Visual Engine
+   PORT MARKET · 航海游戏 1.0 — V2.0 AAA Game Cinema FX & Sound Engine
    ========================================================================== */
 
 (() => {
   // ------------------------------------------------------------------------
-  // 1. Living Deep-Sea Particle Canvas
+  // 1. MULTI-MODE WEATHER & ATMOSPHERE FX CANVAS (harbor / storm / dusk)
   // ------------------------------------------------------------------------
-  const canvas = document.getElementById('sea-canvas');
-  const ctx = canvas.getContext('2d');
-  let particles = [];
+  const fxCanvas = document.getElementById('fx-canvas');
+  const fxCtx = fxCanvas.getContext('2d');
   let W = 0, H = 0;
+  let weatherMode = 'harbor'; // 'harbor' | 'storm' | 'dusk'
+  let lightningAlpha = 0;
 
-  function resizeCanvas() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-    const count = Math.min(64, Math.floor((W * H) / 24000));
-    particles = Array.from({ length: count }, () => ({
+  let motes = [];
+  let raindrops = [];
+
+  function initFxParticles() {
+    W = fxCanvas.width = window.innerWidth;
+    H = fxCanvas.height = window.innerHeight;
+    const count = Math.min(72, Math.floor((W * H) / 21000));
+    motes = Array.from({ length: count }, () => ({
       x: Math.random() * W,
       y: Math.random() * H,
-      r: Math.random() * 1.8 + 0.5,
-      vx: (Math.random() - 0.5) * 0.22,
-      vy: -Math.random() * 0.35 - 0.08,
-      alpha: Math.random() * 0.45 + 0.12,
-      gold: Math.random() > 0.78
+      r: Math.random() * 2.2 + 0.6,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -Math.random() * 0.55 - 0.12,
+      a: Math.random() * 0.55 + 0.15,
+      phase: Math.random() * Math.PI * 2
+    }));
+    raindrops = Array.from({ length: 85 }, () => ({
+      x: Math.random() * W * 1.2,
+      y: Math.random() * H,
+      len: Math.random() * 22 + 14,
+      speed: Math.random() * 11 + 13,
+      a: Math.random() * 0.25 + 0.08
     }));
   }
 
-  function animateCanvas() {
-    ctx.clearRect(0, 0, W, H);
-    for (const p of particles) {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-      if (p.x < -10) p.x = W + 10;
-      if (p.x > W + 10) p.x = -10;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.gold
-        ? `rgba(251, 191, 36, ${p.alpha})`
-        : `rgba(125, 211, 252, ${p.alpha})`;
-      ctx.fill();
+  function setWeather(mode) {
+    weatherMode = mode || 'harbor';
+    if (weatherMode === 'storm') {
+      lightningAlpha = 0.26;
     }
-    requestAnimationFrame(animateCanvas);
   }
 
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-  animateCanvas();
+  function loopFx(t) {
+    fxCtx.clearRect(0, 0, W, H);
+
+    if (weatherMode === 'storm') {
+      // Slanted ocean rain streaks
+      fxCtx.strokeStyle = 'rgba(147, 197, 253, 0.24)';
+      fxCtx.lineWidth = 1.1;
+      for (const r of raindrops) {
+        r.x -= r.speed * 0.26;
+        r.y += r.speed;
+        if (r.y > H + 30) { r.y = -30; r.x = Math.random() * W * 1.25; }
+        fxCtx.beginPath();
+        fxCtx.moveTo(r.x, r.y);
+        fxCtx.lineTo(r.x - r.len * 0.26, r.y + r.len);
+        fxCtx.stroke();
+      }
+      // Subtle occasional distant lightning flash
+      if (Math.random() < 0.004 && lightningAlpha < 0.02) lightningAlpha = 0.18;
+      if (lightningAlpha > 0.002) {
+        fxCtx.fillStyle = `rgba(186, 230, 253, ${lightningAlpha})`;
+        fxCtx.fillRect(0, 0, W, H);
+        lightningAlpha *= 0.88;
+      }
+    } else {
+      // Harbor sunlight motes OR Golden Dusk embers
+      const isDusk = weatherMode === 'dusk';
+      for (const m of motes) {
+        m.x += m.vx + Math.sin(t * 0.0008 + m.phase) * 0.22;
+        m.y += isDusk ? m.vy * 1.35 : m.vy * 0.8;
+        if (m.y < -12) { m.y = H + 12; m.x = Math.random() * W; }
+        if (m.x < -12) m.x = W + 12;
+        if (m.x > W + 12) m.x = -12;
+        const pulse = 0.65 + 0.35 * Math.sin(t * 0.002 + m.phase);
+        fxCtx.beginPath();
+        fxCtx.arc(m.x, m.y, isDusk ? m.r * 1.25 : m.r, 0, Math.PI * 2);
+        fxCtx.fillStyle = isDusk
+          ? `rgba(251, 191, 36, ${m.a * pulse})`
+          : `rgba(125, 211, 252, ${m.a * pulse * 0.85})`;
+        fxCtx.fill();
+      }
+    }
+    requestAnimationFrame(loopFx);
+  }
+
+  window.addEventListener('resize', initFxParticles);
+  initFxParticles();
+  requestAnimationFrame(loopFx);
 
   // ------------------------------------------------------------------------
-  // 2. Web Audio Synthesizer + Real Port Market MP3 Engine
+  // 2. 3D GOLD COIN EXPLOSION & STAR CONFETTI ENGINE (#coin-canvas)
+  // ------------------------------------------------------------------------
+  const coinCanvas = document.getElementById('coin-canvas');
+  const coinCtx = coinCanvas.getContext('2d');
+  let coins = [];
+
+  function resizeCoinCanvas() {
+    coinCanvas.width = window.innerWidth;
+    coinCanvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCoinCanvas);
+  resizeCoinCanvas();
+
+  function triggerGoldBurst(originX = window.innerWidth * 0.5, originY = window.innerHeight * 0.55, count = 68) {
+    for (let i = 0; i < count; i++) {
+      const angle = -Math.PI * 0.5 + (Math.random() - 0.5) * Math.PI * 1.45;
+      const speed = Math.random() * 14 + 6;
+      coins.push({
+        x: originX + (Math.random() - 0.5) * 40,
+        y: originY + (Math.random() - 0.5) * 20,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 3,
+        gravity: 0.36 + Math.random() * 0.14,
+        r: Math.random() * 9 + 7,
+        spin: Math.random() * Math.PI * 2,
+        spinSpeed: (Math.random() - 0.5) * 0.28,
+        alpha: 1,
+        isSpark: Math.random() > 0.72
+      });
+    }
+    document.body.classList.remove('shake');
+    void document.body.offsetWidth;
+    document.body.classList.add('shake');
+  }
+
+  function loopCoins() {
+    if (coins.length > 0) {
+      coinCtx.clearRect(0, 0, coinCanvas.width, coinCanvas.height);
+      for (let i = coins.length - 1; i >= 0; i--) {
+        const c = coins[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += c.gravity;
+        c.vx *= 0.992;
+        c.spin += c.spinSpeed;
+        if (c.y > coinCanvas.height - 40) c.alpha -= 0.04;
+        else c.alpha -= 0.008;
+
+        if (c.alpha <= 0 || c.y > coinCanvas.height + 60) {
+          coins.splice(i, 1);
+          continue;
+        }
+
+        coinCtx.save();
+        coinCtx.translate(c.x, c.y);
+        coinCtx.globalAlpha = Math.max(0, c.alpha);
+        if (c.isSpark) {
+          coinCtx.fillStyle = '#fef08a';
+          coinCtx.rotate(c.spin);
+          coinCtx.fillRect(-c.r * 0.35, -c.r * 0.35, c.r * 0.7, c.r * 0.7);
+        } else {
+          // 3D spinning gold coin illusion via horizontal cosine scale
+          const sx = Math.max(0.18, Math.abs(Math.cos(c.spin)));
+          coinCtx.scale(sx, 1);
+          const grad = coinCtx.createRadialGradient(-3, -3, 1, 0, 0, c.r);
+          grad.addColorStop(0, '#fffbeb');
+          grad.addColorStop(0.45, '#fbbf24');
+          grad.addColorStop(1, '#b45309');
+          coinCtx.beginPath();
+          coinCtx.arc(0, 0, c.r, 0, Math.PI * 2);
+          coinCtx.fillStyle = grad;
+          coinCtx.fill();
+          coinCtx.lineWidth = 1.6;
+          coinCtx.strokeStyle = '#fef08a';
+          coinCtx.stroke();
+        }
+        coinCtx.restore();
+      }
+      if (coins.length === 0) coinCtx.clearRect(0, 0, coinCanvas.width, coinCanvas.height);
+    }
+    requestAnimationFrame(loopCoins);
+  }
+  requestAnimationFrame(loopCoins);
+
+  // ------------------------------------------------------------------------
+  // 3. CUSTOM CURSOR HALO & 3D SPECULAR TILT
+  // ------------------------------------------------------------------------
+  const halo = document.getElementById('cursor-halo');
+  window.addEventListener('mousemove', (e) => {
+    if (halo) {
+      halo.style.left = `${e.clientX}px`;
+      halo.style.top = `${e.clientY}px`;
+    }
+  }, { passive: true });
+
+  document.querySelectorAll('[data-tilt]').forEach((el) => {
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(1000px) rotateY(${(x * 11).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg) translateY(-4px)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+    });
+  });
+
+  // ------------------------------------------------------------------------
+  // 4. WEB AUDIO OCEAN SOUNDSCAPE + REAL GAME MP3 ENGINE
   // ------------------------------------------------------------------------
   let audioEnabled = false;
   let audioCtx = null;
+  let oceanGain = null;
+  let oceanRunning = false;
 
   const audioToggleBtn = document.getElementById('audio-toggle');
   const audioLabel = document.getElementById('audio-label');
@@ -62,24 +216,84 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) audioCtx = new AC();
     }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  // Gentle synthesized ocean surf ambient soundscape (0.14 Hz breathing rhythm)
+  function startOceanAmbience() {
+    if (oceanRunning || !audioCtx) return;
+    oceanRunning = true;
+    const len = audioCtx.sampleRate * 4;
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < len; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.997 * b0 + white * 0.029;
+      b1 = 0.985 * b1 + white * 0.032;
+      b2 = 0.950 * b2 + white * 0.048;
+      data[i] = (b0 + b1 + b2) * 0.35;
     }
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 340;
+
+    // Slow LFO modulating ocean wave filter & volume
+    const lfo = audioCtx.createOscillator();
+    lfo.frequency.value = 0.14;
+    const lfoFilterGain = audioCtx.createGain();
+    lfoFilterGain.gain.value = 180;
+    lfo.connect(lfoFilterGain);
+    lfoFilterGain.connect(filter.frequency);
+
+    oceanGain = audioCtx.createGain();
+    oceanGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    oceanGain.gain.exponentialRampToValueAtTime(0.09, audioCtx.currentTime + 1.4);
+
+    src.connect(filter);
+    filter.connect(oceanGain);
+    oceanGain.connect(audioCtx.destination);
+    src.start();
+    lfo.start();
+  }
+
+  function setOceanVolume(target) {
+    if (!oceanGain || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    oceanGain.gain.cancelScheduledValues(now);
+    oceanGain.gain.setTargetAtTime(Math.max(0.0001, target), now, 0.25);
   }
 
   function setAudioEnabled(on) {
     audioEnabled = on;
     audioToggleBtn.classList.toggle('audio-on', on);
-    audioLabel.textContent = on ? '音效开' : '音效关';
+    audioLabel.textContent = on ? '声场开' : '声场关';
     if (on) {
       ensureAudioCtx();
-      playSoftChime(523.25, 0.12);
+      startOceanAmbience();
+      setOceanVolume(0.085);
+      playShipBell();
+    } else {
+      setOceanVolume(0.0001);
     }
   }
 
   audioToggleBtn.addEventListener('click', () => setAudioEnabled(!audioEnabled));
 
-  function playSoftChime(freq = 440, dur = 0.14, type = 'sine', vol = 0.06) {
+  function playShipBell() {
+    if (!audioEnabled) return;
+    ensureAudioCtx();
+    if (!audioCtx) return;
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      setTimeout(() => playSoftChime(freq, 0.55, 'triangle', 0.045), i * 70);
+    });
+  }
+
+  function playSoftChime(freq = 440, dur = 0.16, type = 'sine', vol = 0.055) {
     if (!audioEnabled) return;
     ensureAudioCtx();
     if (!audioCtx) return;
@@ -97,40 +311,29 @@
     osc.stop(now + dur + 0.02);
   }
 
-  function playOceanTransition() {
+  function playOceanWhoosh() {
     if (!audioEnabled) return;
     ensureAudioCtx();
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
-    const bufferSize = audioCtx.sampleRate * 0.28;
-    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.25;
-    const noise = audioCtx.createBufferSource();
-    noise.buffer = buffer;
+    const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.3, audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.25;
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
     const filter = audioCtx.createBiquadFilter();
     filter.type = 'bandpass';
-    filter.frequency.setValueAtTime(520, now);
-    filter.frequency.exponentialRampToValueAtTime(1100, now + 0.24);
-    filter.Q.value = 1.8;
+    filter.frequency.setValueAtTime(420, now);
+    filter.frequency.exponentialRampToValueAtTime(1250, now + 0.26);
     const gain = audioCtx.createGain();
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-    noise.connect(filter);
-    filter.connect(gain);
-    gain.connect(audioCtx.destination);
-    noise.start(now);
+    gain.gain.exponentialRampToValueAtTime(0.05, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+    src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+    src.start(now);
   }
 
-  function playVictoryChord() {
-    if (!audioEnabled) return;
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-      setTimeout(() => playSoftChime(f, 0.45, 'triangle', 0.055), idx * 55);
-    });
-  }
-
-  // Real Game MP3 Cache
+  // Real Game MP3 Library (always plays on explicit click, ducks ocean briefly)
   const mp3Map = {
     'bet': './media/audio/bet.mp3',
     'spend-coin': './media/audio/spend-coin.mp3',
@@ -142,27 +345,43 @@
     'victory': './media/audio/victory.mp3'
   };
 
-  function playRealMp3(key, pillEl = null) {
+  function playRealMp3(key, pillEl = null, vol = 0.78) {
     const src = mp3Map[key];
     if (!src) return;
+    if (audioEnabled) setOceanVolume(0.025);
     const audio = new Audio(src);
-    audio.volume = 0.72;
+    audio.volume = vol;
     if (pillEl) {
       pillEl.classList.add('playing');
       audio.addEventListener('ended', () => pillEl.classList.remove('playing'));
     }
+    audio.addEventListener('ended', () => {
+      if (audioEnabled) setOceanVolume(0.085);
+    });
     audio.play().catch(() => {});
   }
 
-  // Hero "Start Voyage" button enables audio and scrolls to Chapter 02
+  // ------------------------------------------------------------------------
+  // 5. BOARDING CURTAIN DISMISSAL
+  // ------------------------------------------------------------------------
+  const curtain = document.getElementById('boarding-curtain');
+  function dismissCurtain(withAudio) {
+    curtain.classList.add('dismissed');
+    if (withAudio) {
+      setAudioEnabled(true);
+      playRealMp3('coin-rain', null, 0.35);
+    }
+  }
+  document.getElementById('enter-with-audio').addEventListener('click', () => dismissCurtain(true));
+  document.getElementById('enter-silent').addEventListener('click', () => dismissCurtain(false));
+
   document.getElementById('start-voyage-btn').addEventListener('click', () => {
-    if (!audioEnabled) setAudioEnabled(true);
-    playOceanTransition();
+    playOceanWhoosh();
     document.getElementById('ch-02').scrollIntoView({ behavior: 'smooth' });
   });
 
   // ------------------------------------------------------------------------
-  // 3. Scroll Reveal, Chapter Tracking & Dynamic Ambient Aurora
+  // 6. GSAP SCROLLTRIGGER CHOREOGRAPHY + CHAPTER TRACKING
   // ------------------------------------------------------------------------
   const chapters = Array.from(document.querySelectorAll('section.chapter'));
   const actPills = Array.from(document.querySelectorAll('.act-pill'));
@@ -170,79 +389,79 @@
   const railFill = document.getElementById('rail-fill');
   let currentChapterIdx = 0;
 
-  // Reveal observer (low threshold + immediate viewport sweep so hash jumps & tall sections never stay hidden)
-  const revealEls = Array.from(document.querySelectorAll('.reveal'));
-  function revealVisibleNow() {
-    const vh = window.innerHeight || 900;
-    revealEls.forEach((el) => {
-      if (el.classList.contains('visible')) return;
-      const r = el.getBoundingClientRect();
-      if (r.top < vh + 120 && r.bottom > -120) {
-        el.classList.add('visible');
-      }
+  function initGSAP() {
+    if (!window.gsap || !window.ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero backdrop parallax on scroll
+    const heroBg = document.getElementById('hero-backdrop');
+    if (heroBg) {
+      gsap.to(heroBg, {
+        yPercent: 16,
+        scale: 1.15,
+        ease: 'none',
+        scrollTrigger: { trigger: '#ch-01', start: 'top top', end: 'bottom top', scrub: true }
+      });
+    }
+
+    // Staggered chapter reveals
+    document.querySelectorAll('section.chapter:not(#ch-01) .reveal').forEach((el) => {
+      gsap.fromTo(el,
+        { y: 38, opacity: 0 },
+        {
+          y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+        }
+      );
     });
+
+    // Scroll-drawn Peak-End Curve SVG
+    const peakPath = document.getElementById('peak-curve-path');
+    if (peakPath && peakPath.getTotalLength) {
+      const len = peakPath.getTotalLength();
+      gsap.set(peakPath, { strokeDasharray: len, strokeDashoffset: len });
+      gsap.to(peakPath, {
+        strokeDashoffset: 0,
+        duration: 1.8,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '#ch-10', start: 'top 70%', once: true }
+      });
+    }
   }
+  window.addEventListener('load', initGSAP);
 
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.01, rootMargin: '100px 0px 100px 0px' });
-
-  revealEls.forEach((el) => revealObserver.observe(el));
-  window.addEventListener('scroll', revealVisibleNow, { passive: true });
-  window.addEventListener('hashchange', () => setTimeout(revealVisibleNow, 60));
-  requestAnimationFrame(revealVisibleNow);
-  setTimeout(revealVisibleNow, 250);
-
-  // Chapter active observer
   const chapterObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const idx = chapters.indexOf(entry.target);
-        if (idx !== -1 && idx !== currentChapterIdx) {
+        if (idx !== -1) {
           currentChapterIdx = idx;
           updateHudForChapter(entry.target, idx);
         }
       }
     });
   }, { threshold: 0.35 });
-
   chapters.forEach((ch) => chapterObserver.observe(ch));
 
   function updateHudForChapter(ch, idx) {
-    const numStr = String(idx + 1).padStart(2, '0');
-    const totalStr = String(chapters.length).padStart(2, '0');
-    railCounter.textContent = `${numStr} / ${totalStr}`;
-
+    railCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')}`;
     const act = ch.dataset.act;
-    actPills.forEach((pill) => {
-      pill.classList.toggle('active', pill.dataset.act === act);
-    });
-
-    if (ch.dataset.glow) {
-      document.documentElement.style.setProperty('--glow-color', ch.dataset.glow);
-    }
-    if (ch.dataset.glow2) {
-      document.documentElement.style.setProperty('--glow-color-2', ch.dataset.glow2);
-    }
+    actPills.forEach((p) => p.classList.toggle('active', p.dataset.act === act));
+    if (ch.dataset.glow) document.documentElement.style.setProperty('--glow-a', ch.dataset.glow);
+    if (ch.dataset.glow2) document.documentElement.style.setProperty('--glow-b', ch.dataset.glow2);
+    if (ch.dataset.weather) setWeather(ch.dataset.weather);
   }
 
-  // Smooth scroll progress fill
   window.addEventListener('scroll', () => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
-    railFill.style.height = `${pct}%`;
+    const maxS = document.documentElement.scrollHeight - window.innerHeight;
+    railFill.style.height = maxS > 0 ? `${Math.min(100, Math.max(0, (window.scrollY / maxS) * 100))}%` : '0%';
   }, { passive: true });
 
-  // Jump buttons
   document.querySelectorAll('[data-jump]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = document.getElementById(btn.dataset.jump);
       if (target) {
-        playOceanTransition();
+        playOceanWhoosh();
         target.scrollIntoView({ behavior: 'smooth' });
       }
     });
@@ -250,76 +469,77 @@
 
   function jumpByDelta(delta) {
     const nextIdx = Math.min(chapters.length - 1, Math.max(0, currentChapterIdx + delta));
-    if (nextIdx !== currentChapterIdx || delta !== 0) {
-      currentChapterIdx = nextIdx;
-      playOceanTransition();
-      chapters[nextIdx].scrollIntoView({ behavior: 'smooth' });
-    }
+    currentChapterIdx = nextIdx;
+    playOceanWhoosh();
+    chapters[nextIdx].scrollIntoView({ behavior: 'smooth' });
   }
-
   document.getElementById('prev-chapter').addEventListener('click', () => jumpByDelta(-1));
   document.getElementById('next-chapter').addEventListener('click', () => jumpByDelta(1));
 
   // ------------------------------------------------------------------------
-  // 4. Live Odds Ticker (Chapter 05)
+  // 7. LIVE ODDS TICKER (Chapter 05)
   // ------------------------------------------------------------------------
   const oddsEl = document.getElementById('live-odds-val');
-  const sampleOdds = ['3.8X', '5.2X ▲', '8.7X ▲', '2.1X ▼', '9.1X ▲', '4.5X'];
-  let oddsIdx = 0;
+  const oddsList = ['3.8X', '5.2X ▲', '9.1X ▲', '2.1X ▼', '12.4X ▲', '4.6X'];
+  let oIdx = 0;
   setInterval(() => {
-    oddsIdx = (oddsIdx + 1) % sampleOdds.length;
-    if (oddsEl) oddsEl.textContent = sampleOdds[oddsIdx];
-  }, 1800);
+    oIdx = (oIdx + 1) % oddsList.length;
+    if (oddsEl) oddsEl.textContent = oddsList[oIdx];
+  }, 1600);
 
   // ------------------------------------------------------------------------
-  // 5. Interactive Peak-End Rule SVG (Chapter 10)
+  // 8. INTERACTIVE PEAK-END RULE SVG (Chapter 10)
   // ------------------------------------------------------------------------
   const peakExplain = document.getElementById('peak-explain');
   const peakCopy = {
     peak: '<strong>峰值（Peak）记忆锚点：</strong>海底捞的变脸/拉面/生日仪式，对应 Port Market 航行中的「突发倍率爬坡」与「中奖爆发瞬间」——用高密度视听刺激创造最强记忆高峰。',
     end: '<strong>终值（End）收尾定调：</strong>海底捞离店伴手礼、宜家出口 1 元冰淇淋，对应 Port Market 开奖后「金币雨 + 胜利和弦」或「温和鼓励再接再厉」，让每一局 60s 都带着好感收尾。'
   };
-
-  document.querySelectorAll('.peak-node').forEach((node) => {
-    const handler = () => {
-      const key = node.dataset.peak;
-      if (peakCopy[key]) {
-        peakExplain.innerHTML = peakCopy[key];
-        playSoftChime(key === 'peak' ? 659.25 : 587.33, 0.22, 'triangle');
+  document.querySelectorAll('.peak-node').forEach((n) => {
+    const h = () => {
+      const k = n.dataset.peak;
+      if (peakCopy[k]) {
+        peakExplain.innerHTML = peakCopy[k];
+        playSoftChime(k === 'peak' ? 659.25 : 587.33, 0.24, 'triangle');
       }
     };
-    node.addEventListener('click', handler);
-    node.addEventListener('mouseenter', handler);
+    n.addEventListener('click', h);
+    n.addEventListener('mouseenter', h);
   });
 
   // ------------------------------------------------------------------------
-  // 6. Interactive 60s Emotion Curve + Simulation (Chapter 11)
+  // 9. 60s EMOTION CURVE + REAL SFX & GOLD BURST SIMULATION (Chapter 11)
   // ------------------------------------------------------------------------
-  const emoNodesData = [
-    { x: 90,  y: 175, freq: 293.66, text: '<strong>01 等待打开</strong> — 冷启动 4s，用大航海主视觉建立第一眼期待' },
-    { x: 270, y: 140, freq: 329.63, text: '<strong>02 首次进入 · 新鲜感</strong> — 25s 装货下注，明朗港湾与清晰赔率降低理解门槛' },
-    { x: 450, y: 148, freq: 349.23, text: '<strong>03 下注后等待</strong> — 货船离港起航，平稳过渡避免空白枯燥感' },
-    { x: 630, y: 96,  freq: 440.00, text: '<strong>04 情绪逐渐爬坡（小高峰）</strong> — 5s 航行突发海况与倍率波动，讨论度与心跳同步上升' },
-    { x: 810, y: 120, freq: 493.88, text: '<strong>05 悬念揭晓前</strong> — 6s 黄昏到港，港口商人现身，灯光与音效聚拢悬念' },
-    { x: 1000,y: 34,  freq: 659.25, text: '<strong>06 中奖情绪快速释放（峰值 + 终值）</strong> — 8s 暖金光效与四重音效爆发，拉满全盘好感度' }
+  const emoData = [
+    { x: 90,  y: 175, sfx: null, freq: 293.66, weather: 'harbor', text: '<strong>01 等待打开</strong> — 冷启动 4s，用大航海主视觉建立第一眼期待' },
+    { x: 270, y: 140, sfx: 'bet', freq: 329.63, weather: 'harbor', text: '<strong>02 首次进入 · 新鲜感</strong> — 25s 装货下注，明朗港湾与清晰赔率降低理解门槛' },
+    { x: 450, y: 148, sfx: 'spend-coin', freq: 349.23, weather: 'harbor', text: '<strong>03 下注后等待</strong> — 货船离港起航，平稳过渡避免空白枯燥感' },
+    { x: 630, y: 96,  sfx: 'spin-layer', freq: 440.00, weather: 'storm', text: '<strong>04 情绪逐渐爬坡（小高峰）</strong> — 5s 航行突发风暴与倍率波动，心跳与讨论度同步上升' },
+    { x: 810, y: 120, sfx: 'flash-fast', freq: 493.88, weather: 'dusk', text: '<strong>05 悬念揭晓前</strong> — 6s 黄昏到港，港口商人现身，灯光与音效聚拢悬念' },
+    { x: 1000,y: 34,  sfx: 'victory', freq: 659.25, weather: 'dusk', text: '<strong>06 中奖情绪快速释放（峰值 + 终值）</strong> — 8s 暖金光效爆发、金币雨倾泻、四重音效拉满好感！' }
   ];
 
   const emoRing = document.getElementById('emo-active-ring');
   const emoStatus = document.getElementById('emotion-status');
-  const emoScreenCards = Array.from(document.querySelectorAll('.emo-screen-card'));
+  const emoScreens = Array.from(document.querySelectorAll('.emo-screen-card'));
   const loopSteps = Array.from(document.querySelectorAll('.loop-step'));
 
-  function selectEmotionStep(idx, withSound = true) {
-    const d = emoNodesData[idx];
+  function selectEmotionStep(idx, withFX = true) {
+    const d = emoData[idx];
     if (!d) return;
     emoRing.setAttribute('cx', d.x);
     emoRing.setAttribute('cy', d.y);
     emoStatus.innerHTML = `当前节点：${d.text}`;
-    emoScreenCards.forEach((c) => c.classList.toggle('active', Number(c.dataset.emo) === idx));
+    emoScreens.forEach((c) => c.classList.toggle('active', Number(c.dataset.emo) === idx));
     loopSteps.forEach((s) => s.classList.toggle('active', Number(s.dataset.emo) === idx));
-    if (withSound) {
-      if (idx === 5) playVictoryChord();
-      else playSoftChime(d.freq, 0.2, 'triangle');
+    setWeather(d.weather);
+    if (withFX) {
+      if (d.sfx) playRealMp3(d.sfx, null, 0.55);
+      else playSoftChime(d.freq, 0.22, 'triangle');
+      if (idx === 5) {
+        playRealMp3('coin-burst', null, 0.6);
+        triggerGoldBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 58);
+      }
     }
   }
 
@@ -330,32 +550,28 @@
   let simTimer = null;
   const playSimBtn = document.getElementById('play-emo-sim');
   const simBtnText = document.getElementById('sim-btn-text');
-
   playSimBtn.addEventListener('click', () => {
     if (simTimer) {
-      clearInterval(simTimer);
-      simTimer = null;
-      simBtnText.textContent = '模拟单局情绪演进';
+      clearInterval(simTimer); simTimer = null;
+      simBtnText.textContent = '模拟单局情绪演进（含实机音效 & 金币爆发）';
       return;
     }
-    if (!audioEnabled) setAudioEnabled(true);
     let step = 0;
-    simBtnText.textContent = '演进中... 点击停止';
+    simBtnText.textContent = '单局演进中... 点击停止';
     selectEmotionStep(0, true);
     simTimer = setInterval(() => {
       step++;
-      if (step >= emoNodesData.length) {
-        clearInterval(simTimer);
-        simTimer = null;
-        simBtnText.textContent = '再次模拟单局情绪';
+      if (step >= emoData.length) {
+        clearInterval(simTimer); simTimer = null;
+        simBtnText.textContent = '再次模拟 60s 情绪演进';
         return;
       }
       selectEmotionStep(step, true);
-    }, 1150);
+    }, 1250);
   });
 
   // ------------------------------------------------------------------------
-  // 7. Before / After Interactive Drag Comparison Slider (Chapter 13)
+  // 10. BEFORE / AFTER DRAG SLIDER + THUMB OVERLAY (Chapter 13)
   // ------------------------------------------------------------------------
   const baSlider = document.getElementById('ba-slider');
   const baBeforeWrap = document.getElementById('ba-before-wrap');
@@ -363,33 +579,27 @@
   const baHandle = document.getElementById('ba-handle');
   let baDragging = false;
 
-  function syncBeforeImgWidth() {
-    if (baSlider && baBeforeImg) {
-      baBeforeImg.style.width = `${baSlider.clientWidth}px`;
-    }
+  function syncBeforeWidth() {
+    if (baSlider && baBeforeImg) baBeforeImg.style.width = `${baSlider.clientWidth}px`;
   }
-  window.addEventListener('resize', syncBeforeImgWidth);
-  syncBeforeImgWidth();
+  window.addEventListener('resize', syncBeforeWidth);
+  syncBeforeWidth();
 
   function setSliderPct(pct) {
-    const clamped = Math.max(4, Math.min(96, pct));
-    baBeforeWrap.style.width = `${clamped}%`;
-    baHandle.style.left = `${clamped}%`;
+    const c = Math.max(4, Math.min(96, pct));
+    baBeforeWrap.style.width = `${c}%`;
+    baHandle.style.left = `${c}%`;
   }
-
-  function updateSliderFromEvent(e) {
-    const rect = baSlider.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const pct = ((clientX - rect.left) / rect.width) * 100;
-    setSliderPct(pct);
+  function updateSlider(e) {
+    const r = baSlider.getBoundingClientRect();
+    const x = e.touches ? e.touches[0].clientX : e.clientX;
+    setSliderPct(((x - r.left) / r.width) * 100);
   }
-
-  baSlider.addEventListener('mousedown', (e) => { baDragging = true; updateSliderFromEvent(e); });
-  window.addEventListener('mousemove', (e) => { if (baDragging) updateSliderFromEvent(e); });
+  baSlider.addEventListener('mousedown', (e) => { baDragging = true; updateSlider(e); });
+  window.addEventListener('mousemove', (e) => { if (baDragging) updateSlider(e); });
   window.addEventListener('mouseup', () => { baDragging = false; });
-
-  baSlider.addEventListener('touchstart', (e) => { baDragging = true; updateSliderFromEvent(e); }, { passive: true });
-  window.addEventListener('touchmove', (e) => { if (baDragging) updateSliderFromEvent(e); }, { passive: true });
+  baSlider.addEventListener('touchstart', (e) => { baDragging = true; updateSlider(e); }, { passive: true });
+  window.addEventListener('touchmove', (e) => { if (baDragging) updateSlider(e); }, { passive: true });
   window.addEventListener('touchend', () => { baDragging = false; });
 
   const toggleThumbBtn = document.getElementById('toggle-thumb-btn');
@@ -398,14 +608,10 @@
     toggleThumbBtn.classList.toggle('audio-on', on);
     playSoftChime(on ? 587 : 392, 0.14);
   });
-
-  document.getElementById('reset-ba-btn').addEventListener('click', () => {
-    setSliderPct(50);
-    playSoftChime(440, 0.12);
-  });
+  document.getElementById('reset-ba-btn').addEventListener('click', () => { setSliderPct(50); playSoftChime(440, 0.12); });
 
   // ------------------------------------------------------------------------
-  // 8. Multi-Option Polish Tabs (Chapter 15)
+  // 11. MULTI-OPTION POLISH TABS (Chapter 15)
   // ------------------------------------------------------------------------
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -418,167 +624,277 @@
   });
 
   // ------------------------------------------------------------------------
-  // 9. Worldview 4-Act Dynamic Sky Atmosphere (Chapter 17)
+  // 12. FULL-BLEED PANORAMIC WORLDVIEW 4-ACT STAGE (Chapter 17)
   // ------------------------------------------------------------------------
+  const wvBackdrop = document.getElementById('wv-backdrop');
   const actCards = Array.from(document.querySelectorAll('.act-card'));
   actCards.forEach((card) => {
-    const activateSky = () => {
+    const activate = () => {
       actCards.forEach((c) => c.classList.remove('active'));
       card.classList.add('active');
-      document.documentElement.style.setProperty('--glow-color', card.dataset.sky);
-      document.documentElement.style.setProperty('--glow-color-2', card.dataset.sky2);
+      if (wvBackdrop && card.dataset.bg) {
+        wvBackdrop.style.backgroundImage = `url('${card.dataset.bg}')`;
+      }
+      document.documentElement.style.setProperty('--glow-a', card.dataset.sky);
+      document.documentElement.style.setProperty('--glow-b', card.dataset.sky2);
+      setWeather(card.dataset.weather);
     };
-    card.addEventListener('mouseenter', activateSky);
+    card.addEventListener('mouseenter', activate);
   });
 
   // ------------------------------------------------------------------------
-  // 10. Multi-Sensory Button Lab + 6-Stage Real Video Theater + 8 MP3 SFX
+  // 13. PLAYABLE PORT MARKET MICRO-SIMULATOR (Chapter 18)
   // ------------------------------------------------------------------------
-  document.querySelectorAll('.pm-btn').forEach((btn) => {
+  let simBalance = 99000;
+  let simBets = [0, 0, 0, 0];
+  let simOdds = [3.8, 5.2, 9.1, 2.4];
+  let simBusy = false;
+
+  const balanceEl = document.getElementById('sim-balance');
+  const phaseEl = document.getElementById('sim-phase');
+  const bannerEl = document.getElementById('sim-banner');
+  const fruitBtns = Array.from(document.querySelectorAll('#sim-fruit-grid .pm-btn'));
+  const sailBtn = document.getElementById('sim-sail-btn');
+
+  function updateBalanceUI() {
+    balanceEl.textContent = simBalance.toLocaleString();
+  }
+
+  fruitBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const sfx = btn.dataset.sfx;
-      if (sfx === 'victory-combo') {
-        playRealMp3('coin-burst');
-        setTimeout(() => playRealMp3('victory'), 180);
-      } else {
-        playRealMp3(sfx);
-      }
-      // Floating coin / feedback badge
+      if (simBusy || simBalance < 1000) return;
+      const idx = Number(btn.dataset.fruit);
+      simBalance -= 1000;
+      simBets[idx] += 1000;
+      updateBalanceUI();
+
+      btn.classList.add('selected');
+      const tag = btn.querySelector('.pm-bet-tag');
+      tag.textContent = `${(simBets[idx] / 1000).toFixed(0)}K`;
+      tag.classList.add('show');
+
+      playRealMp3('bet', null, 0.72);
+      setTimeout(() => playRealMp3('spend-coin', null, 0.52), 70);
+
       const pop = document.createElement('span');
       pop.className = 'float-coin';
-      pop.textContent = sfx === 'victory-combo' ? '+56,000!' : (sfx === 'bet' ? '-1,000' : 'LOCKED');
+      pop.textContent = '-1,000';
       btn.appendChild(pop);
       setTimeout(() => pop.remove(), 860);
+
+      phaseEl.textContent = '已装货 · 点击「起航开奖」';
+      bannerEl.className = 'sim-banner';
+      bannerEl.textContent = `已押注 ${(simBets.reduce((a, b) => a + b, 0)).toLocaleString()} 金币，可继续加注或直接起航体验倍率波动！`;
     });
   });
 
-  // 6-Stage Video Switcher
+  function celebrateWin(winIdx, payout, rect) {
+    fruitBtns[winIdx].classList.add('winner-glow');
+    simBalance += payout;
+    updateBalanceUI();
+    phaseEl.textContent = 'CONGRATULATIONS · 峰终释放！';
+    bannerEl.className = 'sim-banner win';
+    bannerEl.textContent = `🎉 CONGRATULATIONS! 最终赔率 ${simOdds[winIdx]}X · 本轮赢得 +${payout.toLocaleString()} 金币！`;
+
+    playRealMp3('coin-burst', null, 0.8);
+    setTimeout(() => playRealMp3('victory', null, 0.82), 140);
+    setTimeout(() => playRealMp3('coin-rain', null, 0.65), 320);
+
+    const cx = rect ? rect.left + rect.width / 2 : window.innerWidth * 0.5;
+    const cy = rect ? rect.top + rect.height / 2 : window.innerHeight * 0.5;
+    triggerGoldBurst(cx, cy, 78);
+  }
+
+  sailBtn.addEventListener('click', () => {
+    if (simBusy) return;
+    // Auto place a demo bet on Pineapple if user clicks straight to Sail
+    if (simBets.every((b) => b === 0)) {
+      fruitBtns[0].click();
+    }
+    simBusy = true;
+    sailBtn.disabled = true;
+    fruitBtns.forEach((b) => b.classList.remove('winner-glow'));
+
+    // Phase 1: Stormy Voyage & Live Odds Fluctuation
+    setWeather('storm');
+    phaseEl.textContent = '第 2 步 · 破浪航行 · 突发事件倍率波动！';
+    bannerEl.className = 'sim-banner';
+    bannerEl.textContent = '⛈️ 港口突发抢购行情！各水果赔率正在剧烈跳动...';
+    playRealMp3('spin-layer', null, 0.72);
+
+    let ticks = 0;
+    const flashInterval = setInterval(() => {
+      ticks++;
+      fruitBtns.forEach((b, i) => {
+        b.classList.toggle('flashing', ticks % 4 === i);
+        const newOdd = (Math.random() * 14 + 1.8).toFixed(1);
+        simOdds[i] = Number(newOdd);
+        b.querySelector('[data-odds]').textContent = `${newOdd}X`;
+      });
+      if (ticks === 7) playRealMp3('flash-fast', null, 0.75);
+
+      if (ticks >= 14) {
+        clearInterval(flashInterval);
+        fruitBtns.forEach((b) => b.classList.remove('flashing'));
+        setWeather('dusk');
+
+        // Pick one of the user's bet fruits to demonstrate the Peak-End WIN high!
+        const betIndices = simBets.map((v, i) => (v > 0 ? i : -1)).filter((i) => i !== -1);
+        const winIdx = betIndices[Math.floor(Math.random() * betIndices.length)];
+        const payout = Math.round(simBets[winIdx] * simOdds[winIdx]);
+        celebrateWin(winIdx, payout, fruitBtns[winIdx].getBoundingClientRect());
+
+        // Reset bets for next round
+        simBets = [0, 0, 0, 0];
+        fruitBtns.forEach((b) => {
+          b.classList.remove('selected');
+          b.querySelector('.pm-bet-tag').classList.remove('show');
+        });
+        simBusy = false;
+        sailBtn.disabled = false;
+      }
+    }, 150);
+  });
+
+  document.getElementById('sim-burst-btn').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    playRealMp3('fireball', null, 0.65);
+    setTimeout(() => playRealMp3('coin-burst', null, 0.8), 90);
+    setTimeout(() => playRealMp3('victory', null, 0.8), 220);
+    triggerGoldBurst(r.left + r.width / 2, r.top, 84);
+  });
+
+  // ------------------------------------------------------------------------
+  // 14. 6-STAGE VIDEO CINEMA + AUTO-TOUR + 8 MP3 SOUNDBOARD
+  // ------------------------------------------------------------------------
   const stageVideo = document.getElementById('stage-video');
   const videoTitle = document.getElementById('video-stage-title');
   const videoDesc = document.getElementById('video-stage-desc');
   const vtabs = Array.from(document.querySelectorAll('.vtab-btn'));
+  const autoTourBtn = document.getElementById('auto-tour-video');
+  let autoTourOn = false;
+  let currentVidx = 0;
 
-  vtabs.forEach((btn) => {
+  function loadVideoStage(idx, autoplay = true) {
+    const btn = vtabs[idx];
+    if (!btn) return;
+    currentVidx = idx;
+    vtabs.forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    stageVideo.src = btn.dataset.video;
+    videoTitle.textContent = btn.dataset.vtitle;
+    videoDesc.textContent = btn.dataset.vdesc;
+    if (autoplay) stageVideo.play().catch(() => {});
+  }
+
+  vtabs.forEach((btn, idx) => {
     btn.addEventListener('click', () => {
-      vtabs.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      stageVideo.src = btn.dataset.video;
-      videoTitle.textContent = btn.dataset.vtitle;
-      videoDesc.textContent = btn.dataset.vdesc;
-      stageVideo.play().catch(() => {});
+      autoTourOn = false;
+      autoTourBtn.classList.remove('audio-on');
+      loadVideoStage(idx, true);
       playSoftChime(480, 0.1);
     });
   });
 
-  // 8-Pill Real MP3 Soundboard
+  autoTourBtn.addEventListener('click', () => {
+    autoTourOn = !autoTourOn;
+    autoTourBtn.classList.toggle('audio-on', autoTourOn);
+    if (autoTourOn) {
+      loadVideoStage(0, true);
+    }
+  });
+
+  stageVideo.addEventListener('play', () => { if (audioEnabled) setOceanVolume(0.015); });
+  stageVideo.addEventListener('pause', () => { if (audioEnabled) setOceanVolume(0.085); });
+  stageVideo.addEventListener('ended', () => {
+    if (autoTourOn && currentVidx < vtabs.length - 1) {
+      loadVideoStage(currentVidx + 1, true);
+    } else {
+      autoTourOn = false;
+      autoTourBtn.classList.remove('audio-on');
+      if (audioEnabled) setOceanVolume(0.085);
+    }
+  });
+
   document.querySelectorAll('.sfx-pill').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      playRealMp3(pill.dataset.mp3, pill);
-    });
+    pill.addEventListener('click', () => playRealMp3(pill.dataset.mp3, pill));
   });
 
   // ------------------------------------------------------------------------
-  // 11. Interactive Indexed Trend SVG Chart (Masked for Public Portfolio)
+  // 15. INDEXED DATA TREND SVG CHART (Chapter 19)
   // ------------------------------------------------------------------------
   const biData = [
-    { d: 'D1',  amt: 100, uv: 100 },
-    { d: 'D2',  amt: 85,  uv: 74 },
-    { d: 'D3',  amt: 62,  uv: 66 },
-    { d: 'D4',  amt: 54,  uv: 54 },
-    { d: 'D5',  amt: 49,  uv: 46 },
-    { d: 'D6',  amt: 47,  uv: 44 },
-    { d: 'D7',  amt: 37,  uv: 40 },
-    { d: 'D8',  amt: 35,  uv: 34 },
-    { d: 'D9',  amt: 41,  uv: 40 },
-    { d: 'D10', amt: 38,  uv: 33 },
-    { d: 'D11', amt: 32,  uv: 29 },
-    { d: 'D12', amt: 27,  uv: 28 },
-    { d: 'D13', amt: 21,  uv: 28 },
-    { d: 'D14', amt: 20,  uv: 26 }
+    { d: 'D1', amt: 100, uv: 100 }, { d: 'D2', amt: 85, uv: 74 },
+    { d: 'D3', amt: 62, uv: 66 },   { d: 'D4', amt: 54, uv: 54 },
+    { d: 'D5', amt: 49, uv: 46 },   { d: 'D6', amt: 47, uv: 44 },
+    { d: 'D7', amt: 37, uv: 40 },   { d: 'D8', amt: 35, uv: 34 },
+    { d: 'D9', amt: 41, uv: 40 },   { d: 'D10', amt: 38, uv: 33 },
+    { d: 'D11', amt: 32, uv: 29 },  { d: 'D12', amt: 27, uv: 28 },
+    { d: 'D13', amt: 21, uv: 28 },  { d: 'D14', amt: 20, uv: 26 }
   ];
 
   function renderBiChart() {
     const container = document.getElementById('bi-chart-container');
     if (!container) return;
     const svgW = 680, svgH = 240, padL = 36, padR = 38, padT = 22, padB = 30;
-    const plotW = svgW - padL - padR;
-    const plotH = svgH - padT - padB;
-    const maxVal = 110;
+    const plotW = svgW - padL - padR, plotH = svgH - padT - padB, maxVal = 110;
     const stepX = plotW / biData.length;
 
-    let barsHtml = '';
-    let linePts = [];
-    let dotsHtml = '';
-    let labelsHtml = '';
-
+    let bars = '', pts = [], dots = '', labels = '';
     biData.forEach((row, i) => {
       const cx = padL + i * stepX + stepX * 0.5;
       const barW = stepX * 0.52;
       const barH = (row.amt / maxVal) * plotH;
       const barY = padT + plotH - barH;
-      barsHtml += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${barY.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="4" fill="rgba(56,189,248,0.42)" stroke="rgba(56,189,248,0.75)" stroke-width="1"><title>${row.d} 下注额指数: ${row.amt} | 下注UV指数: ${row.uv}</title></rect>`;
-
+      bars += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${barY.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="5" fill="rgba(56,189,248,0.44)" stroke="rgba(56,189,248,0.8)" stroke-width="1"><title>${row.d} 下注额指数: ${row.amt} | 下注UV指数: ${row.uv}</title></rect>`;
       const uvY = padT + plotH - (row.uv / maxVal) * plotH;
-      linePts.push(`${cx.toFixed(1)},${uvY.toFixed(1)}`);
-      dotsHtml += `<circle cx="${cx.toFixed(1)}" cy="${uvY.toFixed(1)}" r="3.6" fill="#fbbf24" stroke="#050b14" stroke-width="1.5"><title>${row.d} 下注UV指数: ${row.uv}</title></circle>`;
-
+      pts.push(`${cx.toFixed(1)},${uvY.toFixed(1)}`);
+      dots += `<circle cx="${cx.toFixed(1)}" cy="${uvY.toFixed(1)}" r="4" fill="#fef08a" stroke="#040912" stroke-width="1.5"><title>${row.d} 下注UV指数: ${row.uv}</title></circle>`;
       if (i % 2 === 0 || i === biData.length - 1) {
-        labelsHtml += `<text x="${cx.toFixed(1)}" y="${svgH - 8}" text-anchor="middle" fill="#647b96" font-size="10.5" font-family="JetBrains Mono">${row.d}</text>`;
+        labels += `<text x="${cx.toFixed(1)}" y="${svgH - 8}" text-anchor="middle" fill="#68809c" font-size="10.5" font-family="JetBrains Mono">${row.d}</text>`;
       }
     });
 
     container.innerHTML = `
       <svg viewBox="0 0 ${svgW} ${svgH}" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
-        <line x1="${padL}" y1="${padT + plotH}" x2="${svgW - padR}" y2="${padT + plotH}" stroke="rgba(148,197,255,0.2)" />
+        <line x1="${padL}" y1="${padT + plotH}" x2="${svgW - padR}" y2="${padT + plotH}" stroke="rgba(148,197,255,0.22)" />
         <line x1="${padL}" y1="${padT + plotH * 0.5}" x2="${svgW - padR}" y2="${padT + plotH * 0.5}" stroke="rgba(148,197,255,0.08)" stroke-dasharray="4 4" />
         <text x="4" y="${padT + 8}" fill="#38bdf8" font-size="10" font-family="JetBrains Mono">100</text>
-        <text x="${svgW - 34}" y="${padT + 8}" fill="#fbbf24" font-size="10" font-family="JetBrains Mono">IDX</text>
-        ${barsHtml}
-        <polyline points="${linePts.join(' ')}" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-        ${dotsHtml}
-        ${labelsHtml}
-      </svg>
-    `;
+        <text x="${svgW - 34}" y="${padT + 8}" fill="#fef08a" font-size="10" font-family="JetBrains Mono">IDX</text>
+        ${bars}
+        <polyline points="${pts.join(' ')}" fill="none" stroke="#f5b841" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+        ${dots}
+        ${labels}
+      </svg>`;
   }
   renderBiChart();
 
   // ------------------------------------------------------------------------
-  // 12. Lightbox & Chapter Overview Modal (G Key)
+  // 16. LIGHTBOX, OVERVIEW DRAWER & PRESENTER KEYBOARD SHORTCUTS
   // ------------------------------------------------------------------------
   const lightboxModal = document.getElementById('lightbox-modal');
   const lightboxImg = document.getElementById('lightbox-img');
   const overviewModal = document.getElementById('overview-modal');
   const overviewGrid = document.getElementById('overview-grid');
 
-  function openLightbox(src) {
-    lightboxImg.src = src;
-    lightboxModal.classList.add('open');
-    playSoftChime(587.33, 0.1);
-  }
-
   document.querySelectorAll('.zoomable').forEach((img) => {
     img.addEventListener('click', (e) => {
       e.stopPropagation();
-      openLightbox(img.src);
+      lightboxImg.src = img.src;
+      lightboxModal.classList.add('open');
+      playSoftChime(587.33, 0.1);
     });
   });
-
-  const openBiBtn = document.getElementById('open-bi-raw');
-  const openSummaryBtn = document.getElementById('open-summary-raw');
-  if (openBiBtn) openBiBtn.addEventListener('click', () => openLightbox('./img/s19-bi-table.png'));
-  if (openSummaryBtn) openSummaryBtn.addEventListener('click', () => openLightbox('./img/s19-summary-table.png'));
-
   document.getElementById('lightbox-close').addEventListener('click', () => lightboxModal.classList.remove('open'));
   lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) lightboxModal.classList.remove('open'); });
 
-  // Populate Overview Grid
   chapters.forEach((ch, idx) => {
     const btn = document.createElement('button');
     btn.className = 'ov-item';
     btn.innerHTML = `<div class="ov-num">CHAPTER ${String(idx + 1).padStart(2, '0')}</div><div class="ov-title">${ch.dataset.title || ch.id}</div>`;
     btn.addEventListener('click', () => {
       overviewModal.classList.remove('open');
-      playOceanTransition();
+      playOceanWhoosh();
       ch.scrollIntoView({ behavior: 'smooth' });
     });
     overviewGrid.appendChild(btn);
@@ -588,12 +904,10 @@
     overviewModal.classList.toggle('open');
     playSoftChime(523.25, 0.1);
   }
-
   document.getElementById('overview-toggle').addEventListener('click', toggleOverview);
   document.getElementById('overview-close').addEventListener('click', () => overviewModal.classList.remove('open'));
   overviewModal.addEventListener('click', (e) => { if (e.target === overviewModal) overviewModal.classList.remove('open'); });
 
-  // Keyboard shortcuts for smooth live presenting
   window.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key === 'Escape') {
@@ -604,14 +918,13 @@
     } else if (e.key.toLowerCase() === 'g') {
       toggleOverview();
     } else if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+      if (!curtain.classList.contains('dismissed')) { dismissCurtain(false); return; }
       if (!lightboxModal.classList.contains('open') && !overviewModal.classList.contains('open')) {
-        e.preventDefault();
-        jumpByDelta(1);
+        e.preventDefault(); jumpByDelta(1);
       }
     } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
       if (!lightboxModal.classList.contains('open') && !overviewModal.classList.contains('open')) {
-        e.preventDefault();
-        jumpByDelta(-1);
+        e.preventDefault(); jumpByDelta(-1);
       }
     }
   });
