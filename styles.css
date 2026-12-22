@@ -194,9 +194,9 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
   width: 184px;
   height: 64px;
   padding: 0 12px 4px;
-  font-size: 23px;
+  font-size: 18px;
   font-weight: 300;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   color: #ffffff;
   text-shadow: none;
   background: url('./img/game/btn-default.png') center/100% 100% no-repeat;
@@ -215,8 +215,8 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
 }
 
 .btn-sail img.ship-ic {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   object-fit: contain;
 }
 
@@ -225,22 +225,22 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 24px;
-  border-radius: 999px;
-  font-size: 23px;
+  padding: 6px 12px;
+  border-radius: 0;
+  font-size: 18px;
   font-weight: 300;
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.82);
-  background: rgba(255, 255, 255, 0.09);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.72);
+  background: transparent;
   border: none;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   text-decoration: none;
-  transition: background 0.25s, color 0.25s, transform 0.25s;
+  transition: color 0.25s, transform 0.25s;
 }
 .btn-silent-enter:hover {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.17);
+  background: transparent;
   transform: translateY(-1px);
 }
 
