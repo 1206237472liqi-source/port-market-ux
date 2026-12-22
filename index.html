@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Lilita+One&family=Noto+Sans+SC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2.3" />
+  <link rel="stylesheet" href="./styles.css?v=2.4" />
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 </head>
@@ -22,7 +22,7 @@
       <div class="curtain-actions">
         <button class="btn-sail" id="enter-with-audio">
           <img src="./img/game/icon-ship.png" alt="" class="ship-ic" />
-          <span>登船启航 · 开启沉浸视听</span>
+          <span>登船启航</span>
         </button>
         <button class="btn-silent-enter" id="enter-silent">静音模式进入</button>
       </div>
@@ -339,7 +339,7 @@
               </div>
             </div>
 
-            <div class="glass-card flow-box" style="border-color:rgba(245,184,65,0.45);">
+            <div class="glass-card flow-box" style="background:rgba(245,184,65,0.07);">
               <div class="flow-box-head">
                 <h4 style="color:#fde68a;">Port Market · 4 步动态循环</h4>
                 <span class="live-odds-ticker">实时波动 · <strong id="live-odds-val" class="odds-default">10X</strong></span>
@@ -955,8 +955,8 @@
         </div>
 
         <div class="worldview-grid reveal">
-          <div class="act-card active" data-tilt data-bg="./img/s17-act1-load.jpg" data-weather="harbor" data-sky="rgba(56,189,248,0.28)" data-sky2="rgba(14,165,233,0.16)">
-            <img src="./img/s17-act1-load.jpg" alt="选品装货" class="zoomable" />
+          <div class="act-card active" data-tilt data-bg="./img/s17-act1-load.jpg" data-video-zoom="./media/videos/wv-act1.mp4" data-weather="harbor" data-sky="rgba(56,189,248,0.28)" data-sky2="rgba(14,165,233,0.16)">
+            <video autoplay loop muted playsinline poster="./img/s17-act1-load.jpg" src="./media/videos/wv-act1.mp4"></video>
             <div class="act-card-info">
               <div class="act-card-num">ACT 01 · MORNING HARBOR</div>
               <div class="act-card-title">选品装货</div>
@@ -964,8 +964,8 @@
             </div>
           </div>
 
-          <div class="act-card" data-tilt data-bg="./img/s17-act2-sail.jpg" data-weather="storm" data-sky="rgba(37,99,235,0.32)" data-sky2="rgba(56,189,248,0.20)">
-            <img src="./img/s17-act2-sail.jpg" alt="破浪远航" class="zoomable" />
+          <div class="act-card" data-tilt data-bg="./img/s17-act2-sail.jpg" data-video-zoom="./media/videos/wv-act2.mp4" data-weather="storm" data-sky="rgba(37,99,235,0.32)" data-sky2="rgba(56,189,248,0.20)">
+            <video autoplay loop muted playsinline poster="./img/s17-act2-sail.jpg" src="./media/videos/wv-act2.mp4"></video>
             <div class="act-card-info">
               <div class="act-card-num">ACT 02 · STORMY VOYAGE</div>
               <div class="act-card-title">破浪远航</div>
@@ -973,8 +973,8 @@
             </div>
           </div>
 
-          <div class="act-card" data-tilt data-bg="./img/s17-act3-dusk.jpg" data-weather="dusk" data-sky="rgba(245,158,11,0.30)" data-sky2="rgba(251,77,108,0.18)">
-            <img src="./img/s17-act3-dusk.jpg" alt="黄昏到港" class="zoomable" />
+          <div class="act-card" data-tilt data-bg="./img/s17-act3-dusk.jpg" data-video-zoom="./media/videos/wv-act3.mp4" data-weather="dusk" data-sky="rgba(245,158,11,0.30)" data-sky2="rgba(251,77,108,0.18)">
+            <video autoplay loop muted playsinline poster="./img/s17-act3-dusk.jpg" src="./media/videos/wv-act3.mp4"></video>
             <div class="act-card-info">
               <div class="act-card-num">ACT 03 · GOLDEN DUSK</div>
               <div class="act-card-title">黄昏到港</div>
@@ -1222,7 +1222,7 @@
 
         <div class="glass-card insight-footer reveal">
           <div style="display:flex;align-items:center;gap:18px;flex:1;min-width:280px;">
-            <img src="./img/game/merchant-sad.png" alt="沮丧商人" class="ip-guide-avatar" style="width:70px;animation:none;" />
+            <img src="./img/game/merchant-sad.png" alt="沮丧商人" class="ip-guide-avatar" style="width:118px;margin:-26px 4px -18px -8px;" />
             <p>
               <strong>冷静归因与 2.0 方向：</strong>进房渗透率稳定在 74%~75%，但两周内下注 UV 衰减约 61%——核心并非用户流失，而是<strong>长线留存激励不足</strong>。留下的 27.7% 玩家越玩越深（人均 7.2 → 9.3 轮），2.0 将补齐中长期收集、连胜社交与更多航行随机事件。
             </p>
@@ -1235,10 +1235,11 @@
     </section>
   </main>
 
-  <!-- Lightbox Modal -->
+  <!-- Lightbox Modal (Supports Images & Worldview Videos) -->
   <div class="modal-backdrop" id="lightbox-modal">
     <button class="modal-close" id="lightbox-close" aria-label="关闭">✕</button>
     <img src="" alt="放大预览" class="lightbox-img" id="lightbox-img" />
+    <video src="" autoplay loop muted playsinline controls class="lightbox-video" id="lightbox-video"></video>
   </div>
 
   <!-- Chapter Overview Drawer (G Key) -->
@@ -1251,6 +1252,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=2.3"></script>
+  <script src="./app.js?v=2.4"></script>
 </body>
 </html>

@@ -983,6 +983,7 @@
   // ------------------------------------------------------------------------
   const lightboxModal = document.getElementById('lightbox-modal');
   const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxVideo = document.getElementById('lightbox-video');
   const overviewModal = document.getElementById('overview-modal');
   const overviewGrid = document.getElementById('overview-grid');
 
@@ -998,10 +999,28 @@
     });
   });
 
-  // Universal, zero-failure Lightbox for EVERY content showcase image on the page
-  function openLightbox(src) {
+  function closeLightbox() {
+    lightboxModal.classList.remove('open');
+    if (lightboxVideo) {
+      lightboxVideo.pause();
+      lightboxVideo.src = '';
+      lightboxVideo.style.display = 'none';
+    }
+  }
+
+  // Universal, zero-failure Lightbox for EVERY content image & worldview animation
+  function openLightbox(src, isVideo = false) {
     if (!src) return;
-    lightboxImg.src = src;
+    if (isVideo && lightboxVideo) {
+      lightboxImg.style.display = 'none';
+      lightboxVideo.style.display = 'block';
+      lightboxVideo.src = src;
+      lightboxVideo.play().catch(() => {});
+    } else {
+      if (lightboxVideo) { lightboxVideo.pause(); lightboxVideo.style.display = 'none'; }
+      lightboxImg.style.display = 'block';
+      lightboxImg.src = src;
+    }
     lightboxModal.classList.add('open');
     playSoftChime(587.33, 0.1);
   }
@@ -1011,20 +1030,23 @@
     if (zoomBtn) {
       e.preventDefault();
       e.stopPropagation();
-      openLightbox(zoomBtn.getAttribute('data-zoom-src'));
+      openLightbox(zoomBtn.getAttribute('data-zoom-src'), false);
       return;
     }
 
     const actCard = e.target.closest('.act-card');
-    if (actCard && actCard.dataset.bg) {
+    if (actCard) {
       e.stopPropagation();
-      openLightbox(actCard.dataset.bg);
+      if (actCard.dataset.videoZoom) {
+        openLightbox(actCard.dataset.videoZoom, true);
+      } else if (actCard.dataset.bg) {
+        openLightbox(actCard.dataset.bg, false);
+      }
       return;
     }
 
     const clickedImg = e.target.closest('main img');
     if (clickedImg) {
-      // Exclude decorative icons, IP avatars, fruit icons inside buttons, and emotion cards (which select nodes first)
       if (
         clickedImg.closest('button') ||
         clickedImg.closest('.ip-guide') ||
@@ -1039,11 +1061,11 @@
         return;
       }
       e.stopPropagation();
-      openLightbox(clickedImg.currentSrc || clickedImg.src);
+      openLightbox(clickedImg.currentSrc || clickedImg.src, false);
     }
   });
-  document.getElementById('lightbox-close').addEventListener('click', () => lightboxModal.classList.remove('open'));
-  lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) lightboxModal.classList.remove('open'); });
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+  lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) closeLightbox(); });
 
   chapters.forEach((ch, idx) => {
     const btn = document.createElement('button');
@@ -1068,7 +1090,7 @@
   window.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key === 'Escape') {
-      lightboxModal.classList.remove('open');
+      closeLightbox();
       overviewModal.classList.remove('open');
     } else if (e.key.toLowerCase() === 'm') {
       setAudioEnabled(!audioEnabled);
