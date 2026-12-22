@@ -1055,6 +1055,7 @@
         clickedImg.closest('.sim-merchant-row') ||
         clickedImg.closest('.emo-host-wrap') ||
         clickedImg.closest('.emo-screen-card') ||
+        clickedImg.closest('.wv-ip-strip') ||
         clickedImg.classList.contains('thumb-heat') ||
         clickedImg.classList.contains('ip-guide-avatar')
       ) {

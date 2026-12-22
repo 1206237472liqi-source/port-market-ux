@@ -1568,7 +1568,7 @@ main { position: relative; z-index: 5; }
 
 .act-card {
   position: relative; border-radius: 24px; overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.14);
+  border: none;
   cursor: pointer; transition: all 0.55s var(--ease-expo);
   aspect-ratio: 2 / 3;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
@@ -1580,15 +1580,64 @@ main { position: relative; z-index: 5; }
   pointer-events: none;
 }
 .act-card:hover, .act-card.active {
-  transform: translateY(-14px) scale(1.02);
-  border-color: var(--accent-gold);
-  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(245, 184, 65, 0.32);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.8), 0 0 36px rgba(56, 189, 248, 0.22);
 }
 .act-card:hover img, .act-card.active img, .act-card:hover video, .act-card.active video { transform: scale(1.06); }
 .act-card-info { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2; pointer-events: none; }
-.act-card-num { font-family: var(--font-mono); font-size: 11px; color: #fde68a; margin-bottom: 4px; letter-spacing: 0.1em; }
-.act-card-title { font-size: 22px; font-weight: 900; color: #fff; margin-bottom: 5px; }
-.act-card-desc { font-size: 12.5px; color: #dbeafe; line-height: 1.5; }
+.act-card-num { font-size: 12px; color: rgba(255, 255, 255, 0.72); margin-bottom: 4px; letter-spacing: 0.04em; }
+.act-card-title { font-size: 22px; font-weight: 900; color: #ffffff; margin-bottom: 5px; }
+.act-card-desc { font-size: 12.5px; color: rgba(255, 255, 255, 0.78); line-height: 1.5; }
+
+.wv-ip-strip {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 28px;
+  padding: 18px 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.042);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: none;
+  transition: background 0.3s;
+}
+.wv-ip-strip:hover { background: rgba(255, 255, 255, 0.072); }
+.wv-ip-cast {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.wv-ip-char {
+  height: 82px;
+  width: auto;
+  object-fit: contain;
+  margin: -14px 0 -8px;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+  cursor: default !important;
+  transition: transform 0.3s var(--ease-spring);
+}
+.wv-ip-char:hover { transform: translateY(-4px) scale(1.05); }
+.wv-ip-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wv-ip-copy strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.wv-ip-copy p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.8);
+}
+@media (max-width: 720px) {
+  .wv-ip-strip { flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px; }
+  .wv-ip-char { height: 68px; margin: 0; }
+}
 
 /* ==========================================================================
    CHAPTER 18 — PLAYABLE PORT MARKET SIMULATOR + 6-VIDEO CINEMA + 8 REAL MP3s
