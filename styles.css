@@ -322,6 +322,10 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
   cursor: pointer;
 }
 
+.hero-chapter .ip-guide {
+  margin-top: 86px;
+}
+
 .ip-guide-avatar {
   width: 134px;
   height: auto;
@@ -1058,8 +1062,8 @@ main { position: relative; z-index: 5; }
 .statement-pre { font-size: clamp(20px, 2.2vw, 28px); color: rgba(255, 255, 255, 0.72); margin-bottom: 64px; font-weight: 500; }
 .statement-list { display: flex; flex-direction: column; gap: 26px; }
 .statement-item {
-  font-size: clamp(26px, 3.6vw, 46px); font-weight: 900; letter-spacing: -0.025em; line-height: 1.25;
-  color: #ffffff; padding-left: 26px; border-left: 4px solid var(--accent-azure);
+  font-size: clamp(26px, 3.6vw, 44px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.3;
+  color: #ffffff; padding-left: 26px; border-left: 3.5px solid var(--accent-azure);
 }
 .statement-item:nth-child(2) { border-left-color: var(--accent-azure); }
 .statement-item:nth-child(3) { border-left-color: var(--accent-azure); }
