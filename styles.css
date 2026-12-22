@@ -223,12 +223,14 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
 .btn-silent-enter {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 9px 22px;
+  padding: 10px 24px;
   border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #e2e8f0;
+  font-size: 23px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.82);
   background: rgba(255, 255, 255, 0.09);
   border: none;
   backdrop-filter: blur(12px);
