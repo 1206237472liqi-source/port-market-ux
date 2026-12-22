@@ -17,22 +17,14 @@
     <div class="curtain-bg"></div>
     <div class="curtain-vignette"></div>
     <div class="curtain-content">
-      <div class="compass-ring" aria-hidden="true">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="1.6">
-          <circle cx="12" cy="12" r="9" />
-          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="rgba(253,230,138,0.28)" />
-        </svg>
-      </div>
-      <div class="curtain-kicker">XENA LIVE · UX CASE STUDY · 24°42'N 46°40'E</div>
-      <div class="curtain-logo">PORT MARKET</div>
-      <div class="curtain-title">航海游戏 1.0 · 全感官汇报剧场</div>
-      <p class="curtain-desc">包含动态海浪声场、4 幕天光天气粒子、可试玩实机模拟器与 6 段线上真实视频</p>
+      <img src="./img/game/logo.png" alt="Port Market" class="curtain-logo-img" />
+      <div class="curtain-title">航海游戏 1.0 · UX 设计复盘</div>
       <div class="curtain-actions">
         <button class="btn-sail" id="enter-with-audio">
-          <span>⚓</span>
+          <img src="./img/game/icon-ship.png" alt="" class="ship-ic" />
           <span>登船启航 · 开启沉浸视听</span>
         </button>
-        <button class="btn-silent-enter" id="enter-silent">静音模式直接浏览</button>
+        <button class="btn-silent-enter" id="enter-silent">静音模式进入</button>
       </div>
     </div>
   </div>
@@ -46,9 +38,8 @@
   <!-- Floating Top Presenter HUD -->
   <header class="hud-top">
     <a href="#ch-01" class="hud-brand">
-      <span class="brand-crest">⚓</span>
-      <span class="brand-title">PORT MARKET</span>
-      <span class="brand-sub">GAME UX · 1.0</span>
+      <img src="./img/game/logo.png" alt="Port Market" class="brand-logo-img" />
+      <span class="brand-sub">UX · 1.0</span>
     </a>
 
     <nav class="hud-acts" aria-label="章节导航">
@@ -91,33 +82,21 @@
 
       <div class="container hero-grid">
         <div class="reveal">
-          <div class="hero-kicker">
-            <span>XENA LIVE · 房间常驻玩法</span>
-            <span>·</span>
-            <span>下注类轻互动游戏</span>
-          </div>
-          <h1 class="hero-title">
-            <span class="en">PORT MARKET</span>
-            航海游戏 1.0
-          </h1>
+          <img src="./img/game/logo.png" alt="Port Market" class="hero-logo-img" />
+          <h1 class="hero-title">航海游戏 1.0</h1>
           <p class="hero-subtitle">
-            全链路梳理、完成所有 UI 页面、部分视觉、提升游戏体验，从零到一完成房间常驻互动游戏 MVP 版本搭建。
+            从 0 到 1 打造 Xena 房间常驻轻互动游戏 MVP。
           </p>
           <div class="hero-roles">
-            <span class="role-chip">角色 · 主执行</span>
-            <span class="role-chip">目标拆解</span>
-            <span class="role-chip">竞品分析</span>
-            <span class="role-chip">UI 与视觉产出</span>
-            <span class="role-chip">跟进落地</span>
-            <span class="role-chip">设计验证</span>
+            <span class="role-chip">主执行 · 全链路 UX / UI / 体验验证</span>
           </div>
           <div class="hero-actions">
             <button class="btn-primary" id="start-voyage-btn">
-              <span>开始航海复盘</span>
+              <span>开始汇报</span>
               <span>↓</span>
             </button>
             <button class="btn-ghost" data-jump="ch-18">
-              <span>🎮 跳至实机试玩 & 视频</span>
+              <span>实机试玩与视频</span>
             </button>
           </div>
         </div>
@@ -127,7 +106,7 @@
           <div class="hero-phone-wrap" data-tilt>
             <span class="live-pill"><i></i>LIVE GAMEPLAY</span>
             <div class="phone-frame">
-              <video autoplay loop muted playsinline src="./media/videos/01-loading.mp4"></video>
+              <video autoplay loop muted playsinline poster="./img/s02-port-overlay.jpg" src="./media/videos/01-loading.mp4"></video>
             </div>
             <div class="hero-float-badge b1">
               <div class="badge-val">82.1%</div>
@@ -345,7 +324,7 @@
             <div class="glass-card flow-box" style="border-color:rgba(245,184,65,0.45);">
               <div class="flow-box-head">
                 <h4 style="color:#fde68a;">Port Market · 4 步动态循环</h4>
-                <span class="live-odds-ticker">实时波动 · <strong id="live-odds-val">3.8X</strong></span>
+                <span class="live-odds-ticker">实时波动 · <strong id="live-odds-val" class="odds-default">10X</strong></span>
               </div>
               <div class="flow-steps">
                 <div class="flow-node">下注</div>
@@ -610,12 +589,12 @@
         </div>
 
         <div class="emotion-screens reveal">
-          <div class="emo-screen-card active" data-emo="0"><img src="./img/s11-step-1.jpg" alt="等待打开" /><div class="emo-screen-cap">01 等待打开</div></div>
-          <div class="emo-screen-card" data-emo="1"><img src="./img/s11-step-2.jpg" alt="首次进入新鲜感" /><div class="emo-screen-cap">02 首次进入 · 新鲜感</div></div>
-          <div class="emo-screen-card" data-emo="2"><img src="./img/s11-step-3.jpg" alt="下注后等待" /><div class="emo-screen-cap">03 下注后等待</div></div>
-          <div class="emo-screen-card" data-emo="3"><img src="./img/s11-step-4.jpg" alt="情绪逐渐爬坡" /><div class="emo-screen-cap">04 情绪逐渐爬坡</div></div>
-          <div class="emo-screen-card" data-emo="4"><img src="./img/s11-step-5.jpg" alt="悬念揭晓前" /><div class="emo-screen-cap">05 悬念揭晓前</div></div>
-          <div class="emo-screen-card" data-emo="5"><img src="./img/s11-step-6.jpg" alt="中奖情绪快速释放" /><div class="emo-screen-cap">06 中奖情绪快速释放</div></div>
+          <div class="emo-screen-card active" data-emo="0"><button class="emo-zoom-btn" data-zoom-src="./img/s11-step-1.jpg" title="放大查看">⤢</button><img src="./img/s11-step-1.jpg" alt="等待打开" /><div class="emo-screen-cap">01 等待打开</div></div>
+          <div class="emo-screen-card" data-emo="1"><button class="emo-zoom-btn" data-zoom-src="./img/s11-step-2.jpg" title="放大查看">⤢</button><img src="./img/s11-step-2.jpg" alt="首次进入新鲜感" /><div class="emo-screen-cap">02 首次进入 · 新鲜感</div></div>
+          <div class="emo-screen-card" data-emo="2"><button class="emo-zoom-btn" data-zoom-src="./img/s11-step-3.jpg" title="放大查看">⤢</button><img src="./img/s11-step-3.jpg" alt="下注后等待" /><div class="emo-screen-cap">03 下注后等待</div></div>
+          <div class="emo-screen-card" data-emo="3"><button class="emo-zoom-btn" data-zoom-src="./img/s11-step-4.jpg" title="放大查看">⤢</button><img src="./img/s11-step-4.jpg" alt="情绪逐渐爬坡" /><div class="emo-screen-cap">04 情绪逐渐爬坡</div></div>
+          <div class="emo-screen-card" data-emo="4"><button class="emo-zoom-btn" data-zoom-src="./img/s11-step-5.jpg" title="放大查看">⤢</button><img src="./img/s11-step-5.jpg" alt="悬念揭晓前" /><div class="emo-screen-cap">05 悬念揭晓前</div></div>
+          <div class="emo-screen-card" data-emo="5"><button class="emo-zoom-btn" data-zoom-src="./img/s11-step-6.jpg" title="放大查看">⤢</button><img src="./img/s11-step-6.jpg" alt="中奖情绪快速释放" /><div class="emo-screen-cap">06 中奖情绪快速释放</div></div>
         </div>
       </div>
     </section>
@@ -663,7 +642,7 @@
           <div>
             <div class="xray-col-label">
               <span>BEFORE · 原型信息层透视</span>
-              <span style="color:#93c5fd;">5 层堆叠</span>
+              <button data-zoom-src="./img/s12-oasis-1.jpg" style="color:#93c5fd;font-size:11px;font-weight:700;">⤢ 放大原图</button>
             </div>
             <div class="xray-phone" id="before-xray-phone">
               <img src="./img/s12-oasis-1.jpg" alt="Oasis Market 下注页原型" class="base-ui" />
@@ -825,7 +804,7 @@
           <div>
             <div class="xray-col-label">
               <span>AFTER · 终稿透视</span>
-              <span style="color:#fde68a;">高频下沉</span>
+              <button data-zoom-src="./img/s11-step-2.jpg" style="color:#fde68a;font-size:11px;font-weight:700;">⤢ 放大原图</button>
             </div>
             <div class="xray-phone after-phone" id="after-xray-phone">
               <img src="./img/s11-step-2.jpg" alt="Port Market 终稿下注页" class="base-ui" />
@@ -1000,42 +979,55 @@
         </div>
 
         <div class="playable-grid reveal">
-          <!-- Playable Port Market Mini Simulator -->
+          <!-- Playable Port Market Mini Simulator (Real Figma Cutouts!) -->
           <div class="glass-card sim-cabinet">
             <div class="sim-topbar">
-              <div class="sim-wallet"><span>🪙</span><span id="sim-balance">99,000</span></div>
-              <span class="sim-status-pill" id="sim-phase">第 1 步 · 点击水果下注</span>
+              <div class="sim-wallet">
+                <img src="./img/game/merchant.png" alt="" style="width:32px;height:32px;object-fit:contain;border-radius:50%;" />
+                <span id="sim-balance">99,000</span>
+              </div>
+              <div class="sim-stage-icons" id="sim-stage-icons">
+                <img src="./img/game/icon-crate.png" alt="装货" class="on" data-stage="0" />
+                <span style="color:var(--text-muted);font-size:10px;">···</span>
+                <img src="./img/game/icon-ship.png" alt="航行" data-stage="1" />
+                <span style="color:var(--text-muted);font-size:10px;">···</span>
+                <img src="./img/game/icon-chest.png" alt="开奖" data-stage="2" />
+              </div>
+              <span class="sim-status-pill" id="sim-phase">点击水果下注</span>
             </div>
 
             <div class="game-btn-grid" id="sim-fruit-grid">
               <button class="pm-btn state-bet" data-fruit="0">
-                <span class="pm-emoji">🍍</span>
-                <span><span class="pm-small">Expected Odds</span><span class="pm-odds" data-odds>3.8X</span></span>
+                <img src="./img/game/fruit-pineapple.png" alt="菠萝" class="pm-fruit" />
+                <span><span class="pm-small">Expected Odds</span><span class="pm-odds odds-default" data-odds>3.8X</span></span>
                 <span class="pm-bet-tag">0</span>
               </button>
               <button class="pm-btn state-bet" data-fruit="1">
-                <span class="pm-emoji">🍌</span>
-                <span><span class="pm-small">Expected Odds</span><span class="pm-odds" data-odds>5.2X</span></span>
+                <img src="./img/game/fruit-banana.png" alt="香蕉" class="pm-fruit" />
+                <span><span class="pm-small">Expected Odds</span><span class="pm-odds odds-default" data-odds>5.2X</span></span>
                 <span class="pm-bet-tag">0</span>
               </button>
               <button class="pm-btn state-bet" data-fruit="2">
-                <span class="pm-emoji">🍉</span>
-                <span><span class="pm-small">Expected Odds</span><span class="pm-odds" data-odds>9.1X</span></span>
+                <img src="./img/game/fruit-watermelon.png" alt="西瓜" class="pm-fruit" />
+                <span><span class="pm-small">Expected Odds</span><span class="pm-odds odds-default" data-odds>9.1X</span></span>
                 <span class="pm-bet-tag">0</span>
               </button>
               <button class="pm-btn state-bet" data-fruit="3">
-                <span class="pm-emoji">🍎</span>
-                <span><span class="pm-small">Expected Odds</span><span class="pm-odds" data-odds>2.4X</span></span>
+                <img src="./img/game/fruit-apple.png" alt="苹果" class="pm-fruit" />
+                <span><span class="pm-small">Expected Odds</span><span class="pm-odds odds-default" data-odds>2.4X</span></span>
                 <span class="pm-bet-tag">0</span>
               </button>
             </div>
 
             <div class="sim-action-row">
-              <button class="btn-spin" id="sim-sail-btn">⛵ 起航波动 & 到港开奖</button>
-              <button class="hud-btn" id="sim-burst-btn" title="直接触发中奖爆金光特效">🎉 直接试爆金光</button>
+              <button class="btn-spin" id="sim-sail-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;">
+                <img src="./img/game/icon-ship.png" alt="" style="width:20px;height:20px;object-fit:contain;" />
+                <span>起航波动 & 到港开奖</span>
+              </button>
+              <button class="hud-btn" id="sim-burst-btn" title="直接触发中奖爆金光特效">爆金光演示</button>
             </div>
 
-            <div class="sim-banner" id="sim-banner">点击上方任意水果下注（每次 -1,000，触发真实 bet.mp3 + 消耗金币音效）</div>
+            <div class="sim-banner" id="sim-banner">点击水果下注（-1,000），再点起航体验风暴倍率涨跌与开奖爆金</div>
           </div>
 
           <!-- Figma Spec & Lilita One Typography -->

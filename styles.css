@@ -140,8 +140,8 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
 .curtain-bg {
   position: absolute;
   inset: -4%;
-  background: url('./img/s17-act2-sail.jpg') center/cover no-repeat;
-  filter: brightness(0.32) saturate(1.25) blur(4px);
+  background: url('./img/game/splash.jpg') center/cover no-repeat;
+  filter: brightness(0.42) saturate(1.2) blur(3px);
   animation: slowDrift 18s ease-in-out infinite alternate;
 }
 
@@ -153,67 +153,30 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
 .curtain-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 45%, rgba(4, 9, 18, 0.25) 0%, rgba(4, 9, 18, 0.92) 82%);
+  background: radial-gradient(circle at 50% 45%, rgba(4, 9, 18, 0.2) 0%, rgba(4, 9, 18, 0.9) 82%);
 }
 
 .curtain-content {
   position: relative;
   z-index: 2;
   text-align: center;
-  max-width: 680px;
+  max-width: 620px;
   padding: 32px;
 }
 
-.compass-ring {
-  width: 78px;
-  height: 78px;
-  margin: 0 auto 24px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(245, 184, 65, 0.45);
-  display: grid;
-  place-items: center;
-  background: rgba(245, 184, 65, 0.08);
-  box-shadow: 0 0 40px rgba(245, 184, 65, 0.22);
-  animation: spinSlow 28s linear infinite;
-}
-
-@keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.curtain-kicker {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.22em;
-  color: var(--accent-gold);
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-.curtain-logo {
-  font-family: var(--font-game);
-  font-size: clamp(44px, 7vw, 76px);
-  line-height: 1;
-  letter-spacing: 0.04em;
-  background: linear-gradient(180deg, #fff6d1 0%, #f5b841 55%, #d97706 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 10px 30px rgba(245, 158, 11, 0.35));
-  margin-bottom: 10px;
+.curtain-logo-img {
+  width: clamp(220px, 30vw, 310px);
+  height: auto;
+  margin: 0 auto 14px;
+  filter: drop-shadow(0 14px 36px rgba(0, 0, 0, 0.65));
 }
 
 .curtain-title {
-  font-size: clamp(22px, 3vw, 32px);
+  font-size: clamp(20px, 2.4vw, 26px);
   font-weight: 800;
-  color: #fff;
-  margin-bottom: 14px;
-}
-
-.curtain-desc {
-  font-size: 15px;
-  color: var(--text-secondary);
-  margin-bottom: 34px;
+  color: #f1f5fb;
+  letter-spacing: 0.04em;
+  margin-bottom: 30px;
 }
 
 .curtain-actions {
@@ -226,15 +189,22 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
 .btn-sail {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px 36px;
+  gap: 10px;
+  padding: 14px 32px;
   border-radius: 999px;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 800;
   color: #06101f;
   background: linear-gradient(135deg, #fef08a 0%, #f5b841 48%, #ea8c00 100%);
-  box-shadow: 0 0 0 1px rgba(255, 251, 235, 0.5) inset, 0 16px 46px rgba(245, 166, 35, 0.48);
+  box-shadow: 0 0 0 1px rgba(255, 251, 235, 0.55) inset, 0 16px 46px rgba(245, 166, 35, 0.48);
   transition: transform 0.25s var(--ease-spring), box-shadow 0.25s;
+}
+
+.btn-sail img.ship-ic {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
 }
 
 .btn-sail:hover {
@@ -276,6 +246,49 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
   text-decoration: none;
   color: var(--text-primary);
 }
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.brand-logo-img {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+.hero-logo-img {
+  width: clamp(160px, 19vw, 220px);
+  height: auto;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.5));
+}
+
+.odds-default { color: #ffffff !important; }
+.odds-down { color: #ff1744 !important; text-shadow: 0 2px 10px rgba(255, 23, 68, 0.45); }
+.odds-up { color: #22ff1e !important; text-shadow: 0 2px 10px rgba(34, 255, 30, 0.45); }
+
+.emo-screen-card { position: relative; }
+.emo-zoom-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(4, 9, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 4;
+}
+.emo-screen-card:hover .emo-zoom-btn { opacity: 1; }
+.emo-zoom-btn:hover { transform: scale(1.12); border-color: var(--accent-gold); }
 
 .brand-crest {
   width: 26px;
@@ -1375,6 +1388,7 @@ main { position: relative; z-index: 5; }
 .act-card::after {
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(180deg, transparent 44%, rgba(4, 9, 18, 0.92) 100%);
+  pointer-events: none;
 }
 .act-card:hover, .act-card.active {
   transform: translateY(-14px) scale(1.02);
@@ -1382,7 +1396,7 @@ main { position: relative; z-index: 5; }
   box-shadow: 0 34px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(245, 184, 65, 0.32);
 }
 .act-card:hover img, .act-card.active img { transform: scale(1.08); }
-.act-card-info { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2; }
+.act-card-info { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2; pointer-events: none; }
 .act-card-num { font-family: var(--font-mono); font-size: 11px; color: #fde68a; margin-bottom: 4px; letter-spacing: 0.1em; }
 .act-card-title { font-size: 22px; font-weight: 900; color: #fff; margin-bottom: 5px; }
 .act-card-desc { font-size: 12.5px; color: #dbeafe; line-height: 1.5; }
@@ -1441,54 +1455,91 @@ main { position: relative; z-index: 5; }
   margin-bottom: 18px;
 }
 
+/* Authentic Figma Cutout Game Buttons */
 .pm-btn {
   position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 15px 18px;
-  border-radius: 18px;
+  padding: 12px 18px 15px 14px;
+  min-height: 78px;
+  border-radius: 16px;
   text-align: left;
   font-family: var(--font-game);
   color: #fff;
+  background: url('./img/game/btn-default.png') center/100% 100% no-repeat;
   transition: transform 0.12s var(--ease-spring), filter 0.2s, box-shadow 0.25s;
-  overflow: hidden;
+  overflow: visible;
   user-select: none;
 }
 
-.pm-btn:active { transform: scale(0.93) translateY(3px); }
+.pm-btn:active {
+  background-image: url('./img/game/btn-pressed.png');
+  transform: translateY(3px) scale(0.97);
+}
 
-.pm-btn.state-bet {
-  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-  border: 2px solid #7dd3fc;
-  box-shadow: 0 6px 0 #0369a1, 0 14px 28px rgba(2, 132, 199, 0.4);
-}
 .pm-btn.state-bet.selected {
-  box-shadow: 0 6px 0 #0369a1, 0 0 0 3px #fef08a, 0 14px 32px rgba(245, 184, 65, 0.45);
+  filter: drop-shadow(0 0 14px rgba(254, 240, 138, 0.7));
 }
+
+.pm-btn.state-disabled {
+  background-image: url('./img/game/btn-disabled.png');
+}
+
+.pm-btn.state-locked {
+  background-image: url('./img/game/btn-win.png');
+}
+
 .pm-btn.flashing {
-  filter: brightness(1.45);
-  box-shadow: 0 0 0 3px #fff, 0 0 36px #fbbf24 !important;
+  filter: brightness(1.45) drop-shadow(0 0 22px rgba(254, 240, 138, 0.9));
   transform: scale(1.03);
 }
+
 .pm-btn.winner-glow {
-  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%) !important;
-  border-color: #fffbeb !important;
-  box-shadow: 0 6px 0 #b45309, 0 0 46px rgba(251, 191, 36, 0.85) !important;
-  text-shadow: 0 2px 8px rgba(146, 64, 14, 0.7);
+  background: linear-gradient(180deg, #fff6b7 0%, #fbbf24 55%, #f59e0b 100%) !important;
+  border: 2.5px solid #fffbeb;
+  box-shadow: 0 0 36px rgba(251, 191, 36, 0.95), 0 0 70px rgba(245, 158, 11, 0.55) !important;
+  text-shadow: 0 2px 6px rgba(146, 64, 14, 0.75);
 }
 
-.pm-emoji { font-size: 32px; filter: drop-shadow(0 4px 5px rgba(0,0,0,0.4)); }
-.pm-small { font-family: var(--font-sans); font-size: 11px; font-weight: 700; opacity: 0.92; display: block; }
-.pm-odds { font-size: 24px; letter-spacing: 0.03em; line-height: 1.08; }
+.pm-fruit {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
+
+.pm-small { font-family: var(--font-sans); font-size: 11px; font-weight: 700; opacity: 0.92; display: block; color: rgba(255,255,255,0.92); }
+.pm-odds { font-size: 25px; letter-spacing: 0.03em; line-height: 1.08; display: inline-flex; align-items: center; gap: 4px; }
 .pm-bet-tag {
-  position: absolute; top: 8px; right: 10px;
-  font-family: var(--font-mono); font-size: 11px; font-weight: 800;
-  padding: 2px 8px; border-radius: 999px;
-  background: #fef08a; color: #050b14;
+  position: absolute; top: -6px; right: 10px;
+  font-family: var(--font-game); font-size: 12px;
+  padding: 2px 9px; border-radius: 999px;
+  background: linear-gradient(180deg, #fef08a, #f59e0b); color: #3b1c00;
+  border: 1.5px solid #fffbeb;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
   display: none;
 }
 .pm-bet-tag.show { display: inline-block; }
+
+.sim-stage-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sim-stage-icons img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  opacity: 0.45;
+  transition: all 0.3s;
+}
+.sim-stage-icons img.on {
+  opacity: 1;
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.75));
+}
 
 .sim-action-row {
   display: flex;
