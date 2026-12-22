@@ -73,7 +73,7 @@
 
   <!-- Right-Side Nautical Progress Rail -->
   <aside class="progress-rail" aria-label="航程进度">
-    <div class="rail-counter" id="rail-counter">01 / 16</div>
+    <div class="rail-counter" id="rail-counter">01 / 17</div>
     <div class="rail-track"><div class="rail-fill" id="rail-fill"></div></div>
     <div class="rail-nav">
       <button class="rail-arrow" id="prev-chapter" title="上一章节 (↑)">↑</button>
@@ -645,74 +645,227 @@
     </section>
 
     <!-- ================================================================
-         CHAPTER 13 & 14 · BEFORE/AFTER SLIDER + 5->2 LAYERS (Figma P13 + P14)
+         CHAPTER 13 · BEFORE: INFORMATION LAYER DECONSTRUCTION (Figma P13)
          ================================================================ -->
-    <section class="chapter" id="ch-13" data-title="框架减负 · 5层→2层与单手热区" data-act="3" data-weather="harbor" data-glow="rgba(16,185,129,0.18)" data-glow2="rgba(56,189,248,0.16)">
+    <section class="chapter" id="ch-13" data-title="下注页 · 信息层拆解（Before 诊断）" data-act="3" data-weather="harbor" data-glow="rgba(37,99,235,0.20)" data-glow2="rgba(251,77,108,0.14)">
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num emerald">12</span>
-            <span class="chapter-tag">认知减负 · 信息架构重构</span>
+            <span class="chapter-num coral">12</span>
+            <span class="chapter-tag">下注页 · 信息层拆解（BEFORE 诊断）</span>
           </div>
-          <h2 class="chapter-title">框架减负：5 层 → 2 层，把舞台还给世界观</h2>
-          <p class="chapter-lead">左右拖拽下方滑杆对比重构前后——缩减框架模块、拉开层次聚焦主次、将高频下注操作精准落入单手拇指自然热区。</p>
+          <h2 class="chapter-title">拆解原型：为什么用户看一眼就觉得「累」？</h2>
+          <p class="chapter-lead">把产品原型（Oasis Market）剥离视觉皮肤、还原成信息骨架后可以清晰看到：<strong>5 层重模块从头到脚塞满整屏</strong>，不仅认知负荷重，更把「游戏氛围与视觉区」彻底挤压殆尽。（悬停或点击任意层级，两侧真机与骨架同步高亮）</p>
         </div>
 
-        <div class="ba-grid">
-          <div class="reveal">
-            <div class="ba-slider-wrap" id="ba-slider">
-              <img src="./img/s11-step-2.jpg" alt="After - Port Market" class="ba-img-after" />
-              <div class="ba-img-before-wrap" id="ba-before-wrap">
-                <img src="./img/s12-oasis-1.jpg" alt="Before - Oasis Market" id="ba-before-img" />
-              </div>
-              <img src="./img/s14-thumb-1.jpg" alt="单手持握热区叠加" class="ba-thumb-overlay" />
-              <span class="ba-badge left">BEFORE · 5层原型</span>
-              <span class="ba-badge right">AFTER · 2层终稿</span>
-              <div class="ba-handle" id="ba-handle">⇄</div>
+        <div class="xray-stage reveal">
+          <!-- Column 1: Full Uncropped Before UI with Exact Spatial Layer Bands -->
+          <div>
+            <div class="xray-col-label">
+              <span>BEFORE · 原型信息层透视</span>
+              <span style="color:#93c5fd;">5 层堆叠</span>
             </div>
-            <div class="ba-controls">
-              <button class="hud-btn" id="toggle-thumb-btn">🔥 叠加单手持握热区</button>
-              <button class="hud-btn" id="reset-ba-btn">居中对比</button>
+            <div class="xray-phone" id="before-xray-phone">
+              <img src="./img/s12-oasis-1.jpg" alt="Oasis Market 下注页原型" class="base-ui" />
+              <!-- Exact pixel-aligned interactive overlay bands -->
+              <div class="ui-band active" data-blayer="1" style="top:1.5%;height:11%;"><span class="band-tag">01</span></div>
+              <div class="ui-band" data-blayer="2" style="top:13.5%;height:12.5%;"><span class="band-tag">02</span></div>
+              <div class="ui-band" data-blayer="3" style="top:27%;height:45.5%;"><span class="band-tag">03</span></div>
+              <div class="ui-band" data-blayer="4" style="top:73.5%;height:8.5%;"><span class="band-tag">04</span></div>
+              <div class="ui-band" data-blayer="5" style="top:83%;height:15.5%;"><span class="band-tag">05</span></div>
             </div>
           </div>
 
-          <div class="ba-right reveal">
-            <div class="layer-compare">
-              <div class="glass-card layer-box">
-                <h4><span style="color:#fda4af;">Before · 信息过载</span><span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);">5 层</span></h4>
-                <ul class="layer-list">
-                  <li><span class="layer-num">01</span>标题 / 规则 / 设置</li>
-                  <li><span class="layer-num">02</span>当前所处阶段</li>
-                  <li><span class="layer-num">03</span>下注区域（6 选卡拥挤）</li>
-                  <li><span class="layer-num">04</span>下注消耗金币规则 / 总金币</li>
-                  <li><span class="layer-num">05</span>过往开奖记录</li>
-                </ul>
-                <p style="font-size:12.5px;color:#fda4af;margin-top:14px;">痛点：层次复杂认知负担重 · 游戏氛围弱 · 新手无操作指引</p>
+          <!-- Column 2: Synced Wireframe Skeleton Mirror (Faithful to Figma P13) -->
+          <div>
+            <div class="xray-col-label">
+              <span>骨架还原</span>
+              <span>零呼吸感</span>
+            </div>
+            <div class="wireframe-box" id="before-wf">
+              <div class="wf-block active" data-blayer="1" style="height:10%;display:flex;justify-content:space-between;padding:4px 6px;">
+                <span style="width:58%;height:100%;background:rgba(203,213,225,0.28);border-radius:4px;"></span>
+                <span style="width:24%;height:100%;background:rgba(203,213,225,0.28);border-radius:4px;"></span>
               </div>
-
-              <div class="glass-card layer-box after" style="border-color:rgba(16,185,129,0.4);">
-                <h4><span style="color:#6ee7b7;">After · 极简聚焦</span><span style="font-family:var(--font-mono);font-size:12px;color:#34d399;">2 层</span></h4>
-                <ul class="layer-list">
-                  <li><span class="layer-num">01</span>顶部功能操作区（极简收拢）</li>
-                  <li><span class="layer-num" style="background:rgba(245,184,65,0.25);color:#fef08a;">★</span>中段全开放「航海世界观舞台」— 视觉氛围指数级提升</li>
-                  <li><span class="layer-num">02</span>底部高频下注区（商品、倍率、历史记录一体聚焦）</li>
-                </ul>
-                <p style="font-size:12.5px;color:#6ee7b7;margin-top:14px;">收益：整体层次 5→2 · 强化按钮点击感 · 一眼看懂立刻下注</p>
+              <div class="wf-block" data-blayer="2" style="height:14%;"><span class="wf-dot">c</span></div>
+              <div class="wf-block" data-blayer="3" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+                <div class="wf-grid-2">
+                  <div class="wf-cell"></div><div class="wf-cell"></div>
+                  <div class="wf-cell"></div><div class="wf-cell"></div>
+                  <div class="wf-cell"></div><div class="wf-cell"></div>
+                </div>
+              </div>
+              <div class="wf-block" data-blayer="4" style="height:9%;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:3px;">
+                <div style="position:relative;background:rgba(203,213,225,0.2);border-radius:4px;"><span class="wf-dot">a</span></div>
+                <div style="position:relative;background:rgba(203,213,225,0.2);border-radius:4px;"><span class="wf-dot">b</span></div>
+              </div>
+              <div class="wf-block" data-blayer="5" style="height:15%;padding:5px;display:flex;flex-direction:column;gap:4px;">
+                <span style="width:36%;height:6px;background:rgba(203,213,225,0.26);border-radius:3px;"></span>
+                <span style="width:100%;flex:1;background:rgba(203,213,225,0.22);border-radius:4px;"></span>
               </div>
             </div>
+          </div>
 
-            <div class="glass-card thumb-explain-card">
-              <div class="thumb-mini-imgs">
+          <!-- Column 3: Interactive 5-Layer Callout Inspector -->
+          <div class="xray-inspector">
+            <div class="xray-bg-note">
+              <span>⚠</span>
+              <span>整体背景氛围 / 视觉区：被 5 层密集信息块全面覆盖，几乎没有世界观展示空间</span>
+            </div>
+            <div class="xray-row active" data-blayer="1">
+              <span class="xray-badge">01</span>
+              <div class="xray-row-body"><strong>标题 / 规则 / 设置</strong><span>顶部常规功能栏，占去首屏第一视觉落点</span></div>
+            </div>
+            <div class="xray-row" data-blayer="2">
+              <span class="xray-badge">02</span>
+              <div class="xray-row-body"><strong>当前所处阶段（标记 c）</strong><span>独立通栏倒计时卡片，倒计时结束后用户缺少状态预期</span></div>
+            </div>
+            <div class="xray-row" data-blayer="3">
+              <span class="xray-badge">03</span>
+              <div class="xray-row-body"><strong>下注区域（商品信息、倍率信息）</strong><span>6 宫格暗色卡片占满中段，信息密度高、点击欲弱</span></div>
+            </div>
+            <div class="xray-row" data-blayer="4">
+              <span class="xray-badge">04</span>
+              <div class="xray-row-body"><strong>下注消耗金币规则 / 总金币（标记 a、b）</strong><span>金额规则与余额分散在下注区下方，视线反复折返</span></div>
+            </div>
+            <div class="xray-row" data-blayer="5">
+              <span class="xray-badge">05</span>
+              <div class="xray-row-body"><strong>过往开奖记录</strong><span>底部独立大卡片进一步挤压页面，整屏无呼吸空间</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Diagnosis Conclusions from Figma P13 -->
+        <div class="diag-strip reveal">
+          <div class="glass-card diag-card pain">
+            <span class="diag-icon">痛点 01</span>
+            <div><h4>层次复杂 / 认知负担感重</h4><p>5 层独立功能块平铺直叙，新玩家进入房间后无法在 3 秒内抓到核心动作。</p></div>
+          </div>
+          <div class="glass-card diag-card pain">
+            <span class="diag-icon">痛点 02</span>
+            <div><h4>游戏氛围弱</h4><p>像工具表单而不是轻互动游戏，完全丧失「大航海世界观」的沉浸吸引力。</p></div>
+          </div>
+          <div class="glass-card diag-card pain">
+            <span class="diag-icon">痛点 03</span>
+            <div><h4>新手无操作指引 / 倒计时缺少预期</h4><p>单轮状态流转不透明，倒计时归零后缺少「接下来发生什么」的视觉承接。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 14 · AFTER: 5->2 LAYER REDUCTION + THUMB REACH ZONE (Figma P14)
+         ================================================================ -->
+    <section class="chapter" id="ch-14" data-title="框架减负 · 5层→2层与单手热区" data-act="3" data-weather="harbor" data-glow="rgba(16,185,129,0.20)" data-glow2="rgba(245,184,65,0.16)">
+      <div class="container">
+        <div class="reveal">
+          <div class="chapter-meta">
+            <span class="chapter-num emerald">13</span>
+            <span class="chapter-tag">框架减负 · 强化游戏氛围（AFTER 重构）</span>
+          </div>
+          <h2 class="chapter-title">5 层 → 2 层：释放舞台，高频操作落入拇指热区</h2>
+          <p class="chapter-lead">缩减框架模块、拉开层次聚焦主次、提升游戏视觉氛围、强化按钮点击感——结合语聊房<strong>左右单手持握热区</strong>，把 5 层冗余收敛为极简 2 层操作区，将中段 55% 视野完全归还给大航海世界观。</p>
+        </div>
+
+        <div class="xray-after-stage reveal">
+          <!-- Column 1: Full-Size Ergonomic Thumb-Reach Evidence -->
+          <div class="glass-card ergo-card">
+            <div class="xray-col-label" style="margin-bottom:2px;">
+              <span>人体工学依据</span>
+              <span style="color:#6ee7b7;">单手热区</span>
+            </div>
+            <div class="ergo-imgs">
+              <div class="ergo-img-wrap">
                 <img src="./img/s14-thumb-1.jpg" alt="左右单手持握热区" class="zoomable" />
-                <img src="./img/s14-thumb-2.jpg" alt="界面操作布局分区" class="zoomable" />
+                <span>左右单手持握热区</span>
               </div>
-              <div>
-                <h4 style="font-size:15px;font-weight:800;margin-bottom:6px;">人体工学 · 左右单手持握热区对齐</h4>
-                <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.65;">
-                  语聊房用户常处于单手边听麦边玩的场景。我们将低频的「余额 / 设置 / 进度」收拢到顶部 Stretch/OW 区，将核心「4 宫格下注按钮 + 历史开奖条」精准锚定在底部 <strong>Natural 绿色自然热区</strong>。
-                </p>
+              <div class="ergo-img-wrap">
+                <img src="./img/s14-thumb-2.jpg" alt="界面操作布局分区" class="zoomable" />
+                <span>界面操作布局分区</span>
               </div>
             </div>
+            <div class="ergo-legend">
+              <span style="color:#fb7185;">● OW 难触</span>
+              <span style="color:#fbbf24;">● STRETCH</span>
+              <span style="color:#34d399;">● NATURAL</span>
+            </div>
+            <button class="hud-btn" id="toggle-heat-btn" style="width:100%;justify-content:center;">🔥 在实机上叠加热区验证</button>
+          </div>
+
+          <!-- Column 2: After 2-Layer Wireframe Skeleton (Visual Proof of Breathing Room!) -->
+          <div>
+            <div class="xray-col-label">
+              <span>AFTER 骨架</span>
+              <span style="color:#6ee7b7;">5 → 2 层</span>
+            </div>
+            <div class="wireframe-box after-wf" id="after-wf">
+              <div class="wf-block green active" data-alayer="1" style="height:17%;padding:5px;display:flex;flex-direction:column;gap:5px;">
+                <div style="display:flex;justify-content:space-between;height:44%;">
+                  <span style="width:48%;background:rgba(110,231,183,0.32);border-radius:4px;"></span>
+                  <span style="width:36%;background:rgba(110,231,183,0.32);border-radius:4px;"></span>
+                </div>
+                <span style="width:72%;height:42%;margin:0 auto;background:rgba(110,231,183,0.24);border-radius:4px;"></span>
+              </div>
+              <div class="wf-block open-sky" data-alayer="2">
+                <span>★ 全开放世界观舞台<br/>视觉氛围指数级提升</span>
+              </div>
+              <div class="wf-block green" data-alayer="3" style="height:32%;padding:5px;display:flex;flex-direction:column;gap:5px;">
+                <div class="wf-grid-2" style="padding:0;flex:1;">
+                  <div class="wf-cell" style="height:100%;background:rgba(110,231,183,0.28);"></div>
+                  <div class="wf-cell" style="height:100%;background:rgba(110,231,183,0.28);"></div>
+                  <div class="wf-cell" style="height:100%;background:rgba(110,231,183,0.28);"></div>
+                  <div class="wf-cell" style="height:100%;background:rgba(110,231,183,0.28);"></div>
+                </div>
+                <span style="height:18%;background:rgba(110,231,183,0.22);border-radius:4px;"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Full Uncropped After UI with Exact Spatial Green/Gold Bands -->
+          <div>
+            <div class="xray-col-label">
+              <span>AFTER · 终稿透视</span>
+              <span style="color:#fde68a;">高频下沉</span>
+            </div>
+            <div class="xray-phone after-phone" id="after-xray-phone">
+              <img src="./img/s11-step-2.jpg" alt="Port Market 终稿下注页" class="base-ui" />
+              <img src="./img/s14-thumb-1.jpg" alt="单手持握热区叠加" class="thumb-heat" />
+              <div class="ui-band green active" data-alayer="1" style="top:1%;height:18%;"><span class="band-tag">01</span></div>
+              <div class="ui-band gold-stage" data-alayer="2" style="top:20%;height:43.5%;"><span class="band-tag">★</span></div>
+              <div class="ui-band green" data-alayer="3" style="top:64.5%;height:33.5%;"><span class="band-tag">02</span></div>
+            </div>
+          </div>
+
+          <!-- Column 4: Interactive After Breakdown -->
+          <div class="xray-inspector">
+            <div class="xray-row green-row active" data-alayer="1">
+              <span class="xray-badge">01</span>
+              <div class="xray-row-body"><strong>顶部 · 功能操作区（低频收拢）</strong><span>Logo、金币余额、三段式航程进度与倒计时轻量化悬浮，置于顶部 OW 难触区，不干扰画面</span></div>
+            </div>
+            <div class="xray-row gold-row" data-alayer="2">
+              <span class="xray-badge">★</span>
+              <div class="xray-row-body"><strong>中段 · 视觉指数级提升（凸显故事观）</strong><span>彻底撤除冗余信息框，释放整整 55% 屏幕高度给海岛港湾、风车与装货商船，一眼进入航海世界</span></div>
+            </div>
+            <div class="xray-row green-row" data-alayer="3">
+              <span class="xray-badge">02</span>
+              <div class="xray-row-body"><strong>底部 · 高频下注区（精准落入 Natural 热区）</strong><span>4 大高饱和立体水果下注按钮 + 单注气泡 + 紧凑历史开奖条一体聚焦，单手拇指盲点即可完成决策</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Outcome Conclusions from Figma P14 -->
+        <div class="diag-strip reveal">
+          <div class="glass-card diag-card gain">
+            <span class="diag-icon">收益 01</span>
+            <div><h4>框架减负 · 整体层次 5 → 2 层</h4><p>砍掉 3 层割裂模块，信息层级扁平化，显著降低新老用户的瞬时理解成本。</p></div>
+          </div>
+          <div class="glass-card diag-card gain">
+            <span class="diag-icon">收益 02</span>
+            <div><h4>强化游戏氛围 · 凸显视觉观</h4><p>游戏世界观从「被遮挡的背景图」跃升为绝对主角，情绪感染力成倍放大。</p></div>
+          </div>
+          <div class="glass-card diag-card gain">
+            <span class="diag-icon">收益 03</span>
+            <div><h4>聚焦重点 · 高频操作放底部</h4><p>贴合单手持握热区，配合高质感 3D 按钮立体光影，强化按压反馈与下注转化。</p></div>
           </div>
         </div>
       </div>
@@ -725,7 +878,7 @@
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num">13</span>
+            <span class="chapter-num">14</span>
             <span class="chapter-tag">迭代打磨</span>
           </div>
           <h2 class="chapter-title">多方案打磨 · 每一寸像素的反复推敲</h2>
@@ -785,7 +938,7 @@
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num gold">14</span>
+            <span class="chapter-num gold">15</span>
             <span class="chapter-tag">世界观完善与补齐 · 动态天光天气剧场</span>
           </div>
           <h2 class="chapter-title">用天光与海况流转，串联完整航海四幕</h2>
@@ -839,7 +992,7 @@
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num gold">15</span>
+            <span class="chapter-num gold">16</span>
             <span class="chapter-tag">视觉 · 听觉 · 动效 · 现场实机体验</span>
           </div>
           <h2 class="chapter-title">别只听我说——现场玩一局「航海集市」</h2>
@@ -967,7 +1120,7 @@
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num emerald">16</span>
+            <span class="chapter-num emerald">17</span>
             <span class="chapter-tag">ACT IV · 上线验证与复盘</span>
           </div>
           <h2 class="chapter-title">结果如何？—— 尝鲜亮眼，直面留存课题</h2>

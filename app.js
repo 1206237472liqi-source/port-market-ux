@@ -375,6 +375,19 @@
   document.getElementById('enter-with-audio').addEventListener('click', () => dismissCurtain(true));
   document.getElementById('enter-silent').addEventListener('click', () => dismissCurtain(false));
 
+  // Optional direct chapter deep-link (?go=ch-13) bypasses boarding curtain smoothly
+  const goTarget = new URLSearchParams(window.location.search).get('go');
+  if (goTarget) {
+    curtain.style.display = 'none';
+    curtain.classList.add('dismissed');
+    const el = document.getElementById(goTarget);
+    if (el) {
+      document.documentElement.style.scrollBehavior = 'auto';
+      el.scrollIntoView({ behavior: 'auto' });
+      setTimeout(() => { document.documentElement.style.scrollBehavior = 'smooth'; }, 100);
+    }
+  }
+
   document.getElementById('start-voyage-btn').addEventListener('click', () => {
     playOceanWhoosh();
     document.getElementById('ch-02').scrollIntoView({ behavior: 'smooth' });
@@ -404,13 +417,17 @@
       });
     }
 
-    // Staggered chapter reveals
+    // Staggered chapter reveals (only animate elements still below the fold so deep-links & fast scrolls never stay hidden)
     document.querySelectorAll('section.chapter:not(#ch-01) .reveal').forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+        gsap.set(el, { y: 0, opacity: 1 });
+        return;
+      }
       gsap.fromTo(el,
-        { y: 38, opacity: 0 },
+        { y: 34, opacity: 0 },
         {
-          y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+          y: 0, opacity: 1, duration: 0.85, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true }
         }
       );
     });
@@ -571,44 +588,33 @@
   });
 
   // ------------------------------------------------------------------------
-  // 10. BEFORE / AFTER DRAG SLIDER + THUMB OVERLAY (Chapter 13)
+  // 10. INTERACTIVE UX X-RAY ANATOMY (Before 5-Layer & After 2-Layer Sync)
   // ------------------------------------------------------------------------
-  const baSlider = document.getElementById('ba-slider');
-  const baBeforeWrap = document.getElementById('ba-before-wrap');
-  const baBeforeImg = document.getElementById('ba-before-img');
-  const baHandle = document.getElementById('ba-handle');
-  let baDragging = false;
-
-  function syncBeforeWidth() {
-    if (baSlider && baBeforeImg) baBeforeImg.style.width = `${baSlider.clientWidth}px`;
+  function bindLayerSync(attrName, containerSel) {
+    const items = Array.from(document.querySelectorAll(`${containerSel} [${attrName}]`));
+    items.forEach((el) => {
+      const activate = () => {
+        const val = el.getAttribute(attrName);
+        items.forEach((n) => n.classList.toggle('active', n.getAttribute(attrName) === val));
+        playSoftChime(440 + Number(val) * 55, 0.09, 'sine', 0.032);
+      };
+      el.addEventListener('mouseenter', activate);
+      el.addEventListener('click', activate);
+    });
   }
-  window.addEventListener('resize', syncBeforeWidth);
-  syncBeforeWidth();
+  bindLayerSync('data-blayer', '#ch-13');
+  bindLayerSync('data-alayer', '#ch-14');
 
-  function setSliderPct(pct) {
-    const c = Math.max(4, Math.min(96, pct));
-    baBeforeWrap.style.width = `${c}%`;
-    baHandle.style.left = `${c}%`;
+  const toggleHeatBtn = document.getElementById('toggle-heat-btn');
+  const afterXrayPhone = document.getElementById('after-xray-phone');
+  if (toggleHeatBtn && afterXrayPhone) {
+    toggleHeatBtn.addEventListener('click', () => {
+      const on = afterXrayPhone.classList.toggle('show-heat');
+      toggleHeatBtn.classList.toggle('audio-on', on);
+      toggleHeatBtn.textContent = on ? '🔥 已叠加热区（点击关闭）' : '🔥 在实机上叠加热区验证';
+      playSoftChime(on ? 587.33 : 392, 0.14);
+    });
   }
-  function updateSlider(e) {
-    const r = baSlider.getBoundingClientRect();
-    const x = e.touches ? e.touches[0].clientX : e.clientX;
-    setSliderPct(((x - r.left) / r.width) * 100);
-  }
-  baSlider.addEventListener('mousedown', (e) => { baDragging = true; updateSlider(e); });
-  window.addEventListener('mousemove', (e) => { if (baDragging) updateSlider(e); });
-  window.addEventListener('mouseup', () => { baDragging = false; });
-  baSlider.addEventListener('touchstart', (e) => { baDragging = true; updateSlider(e); }, { passive: true });
-  window.addEventListener('touchmove', (e) => { if (baDragging) updateSlider(e); }, { passive: true });
-  window.addEventListener('touchend', () => { baDragging = false; });
-
-  const toggleThumbBtn = document.getElementById('toggle-thumb-btn');
-  toggleThumbBtn.addEventListener('click', () => {
-    const on = baSlider.classList.toggle('show-thumb');
-    toggleThumbBtn.classList.toggle('audio-on', on);
-    playSoftChime(on ? 587 : 392, 0.14);
-  });
-  document.getElementById('reset-ba-btn').addEventListener('click', () => { setSliderPct(50); playSoftChime(440, 0.12); });
 
   // ------------------------------------------------------------------------
   // 11. MULTI-OPTION POLISH TABS (Chapter 15)
