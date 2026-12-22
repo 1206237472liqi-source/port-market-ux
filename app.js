@@ -554,8 +554,8 @@
   // ------------------------------------------------------------------------
   const peakExplain = document.getElementById('peak-explain');
   const peakCopy = {
-    peak: '<strong>峰值（Peak）记忆锚点：</strong>海底捞的变脸/拉面/生日仪式，对应 Port Market 航行中的「突发倍率爬坡」与「中奖爆发瞬间」——用高密度视听刺激创造最强记忆高峰。',
-    end: '<strong>终值（End）收尾定调：</strong>海底捞离店伴手礼、宜家出口 1 元冰淇淋，对应 Port Market 开奖后「金币雨 + 胜利和弦」或「温和鼓励再接再厉」，让每一局 60s 都带着好感收尾。'
+    peak: '<strong>峰值记忆锚点：</strong>海底捞的变脸、拉面与生日仪式，对应航海游戏航行中的「突发倍率爬坡」与「中奖爆发瞬间」——用高密度视听刺激创造最强记忆高峰。',
+    end: '<strong>终值收尾定调：</strong>海底捞离店伴手礼、宜家出口冰淇淋，对应开奖后「金币雨与胜利和弦」或「温和鼓励再接再厉」，让每一局都带着好感收尾。'
   };
   document.querySelectorAll('.peak-node').forEach((n) => {
     const h = () => {
@@ -765,8 +765,8 @@
     fruitBtns[winIdx].classList.add('winner-glow');
     simBalance += payout;
     updateBalanceUI();
-    phaseEl.textContent = 'CONGRATULATIONS!';
-    setMerchantState('win', `CONGRATULATIONS! 最终赔率 ${simOdds[winIdx]}X · 本轮赢得 +${payout.toLocaleString()} 金币！`);
+    phaseEl.textContent = '恭喜中奖';
+    setMerchantState('win', `恭喜中奖！最终倍率 ${simOdds[winIdx]}X，本轮赢得 +${payout.toLocaleString()} 金币！`);
 
     playRealMp3('coin-burst', null, 0.8);
     setTimeout(() => playRealMp3('victory', null, 0.82), 140);
@@ -782,8 +782,8 @@
     loseBtn.addEventListener('click', () => {
       if (simBusy) return;
       fruitBtns.forEach((b) => b.classList.remove('winner-glow', 'selected'));
-      phaseEl.textContent = 'KEEP IT UP · 温和缓冲';
-      setMerchantState('lose', 'Better luck next time! 没关系，商人温和安抚，清爽蓝调缓冲挫败感，无缝衔接下一轮。');
+      phaseEl.textContent = '再接再厉';
+      setMerchantState('lose', '没关系，商人温和安抚，清爽蓝调缓冲挫败感，自然衔接下一轮。');
       playSoftChime(329.63, 0.3, 'sine', 0.05);
     });
   }
@@ -1070,7 +1070,7 @@
   chapters.forEach((ch, idx) => {
     const btn = document.createElement('button');
     btn.className = 'ov-item';
-    btn.innerHTML = `<div class="ov-num">CHAPTER ${String(idx + 1).padStart(2, '0')}</div><div class="ov-title">${ch.dataset.title || ch.id}</div>`;
+    btn.innerHTML = `<div class="ov-num">第 ${String(idx + 1).padStart(2, '0')} 章</div><div class="ov-title">${ch.dataset.title || ch.id}</div>`;
     btn.addEventListener('click', () => {
       overviewModal.classList.remove('open');
       playOceanWhoosh();

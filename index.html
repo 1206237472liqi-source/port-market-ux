@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Lilita+One&family=Noto+Sans+SC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2.4" />
+  <link rel="stylesheet" href="./styles.css?v=2.5" />
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 </head>
@@ -18,7 +18,7 @@
     <div class="curtain-vignette"></div>
     <div class="curtain-content">
       <img src="./img/game/logo.png" alt="Port Market" class="curtain-logo-img" />
-      <div class="curtain-title">航海游戏 1.0 · UX 设计复盘</div>
+      <div class="curtain-title">航海游戏 1.0 · 设计复盘</div>
       <div class="curtain-actions">
         <button class="btn-sail" id="enter-with-audio">
           <img src="./img/game/icon-ship.png" alt="" class="ship-ic" />
@@ -39,7 +39,7 @@
   <header class="hud-top">
     <a href="#ch-01" class="hud-brand">
       <img src="./img/game/logo.png" alt="Port Market" class="brand-logo-img" />
-      <span class="brand-sub">UX · 1.0</span>
+      <span class="brand-sub">1.0 复盘</span>
     </a>
 
     <nav class="hud-acts" aria-label="章节导航">
@@ -82,22 +82,12 @@
 
       <div class="container hero-grid">
         <div class="reveal">
-          <div class="hero-voyage-badge">
-            <span class="hero-voyage-icons">
-              <img src="./img/game/icon-crate.png" alt="装货" />
-              <span class="hero-voyage-sep">→</span>
-              <img src="./img/game/icon-ship.png" alt="航行" />
-              <span class="hero-voyage-sep">→</span>
-              <img src="./img/game/icon-chest.png" alt="开奖" />
-            </span>
-            <span class="hero-voyage-label">XENA LIVE · 房间常驻玩法</span>
-          </div>
           <h1 class="hero-title">航海游戏 1.0</h1>
           <p class="hero-subtitle">
-            从 0 到 1 打造 Xena 房间常驻轻互动游戏 MVP。
+            从 0 到 1 打造语聊房常驻轻互动游戏。
           </p>
           <div class="hero-roles">
-            <span class="role-chip">主执行 · 全链路 UX / UI / 体验验证</span>
+            <span class="role-chip">主执行 · 全链路交互与视觉设计</span>
           </div>
           <div class="hero-actions">
             <button class="btn-primary" id="start-voyage-btn">
@@ -110,11 +100,11 @@
           </div>
 
           <!-- IP Guide 01: Captain Welcome -->
-          <div class="ip-guide" data-ip-lines="欢迎登船！今天由我带你从 0 到 1 复盘 Port Market。|这趟航程分四幕：启航定调、峰终破题、框架减负、上线复盘。|小提示：点击全站任意图片都可以直接放大细看哦！">
+          <div class="ip-guide" data-ip-lines="欢迎登船！今天由我带你从 0 到 1 复盘航海游戏 1.0。|这趟航程分四幕：启航定调、峰终破题、框架减负、上线复盘。|小提示：点击全站任意图片都可以直接放大细看哦！">
             <img src="./img/game/captain.png" alt="船长" class="ip-guide-avatar" />
-            <div class="ip-bubble gold">
-              <div class="ip-name">CAPTAIN · 领航船长</div>
-              <div class="ip-line">欢迎登船！今天由我带你从 0 到 1 复盘 Port Market。</div>
+            <div class="ip-bubble">
+              <div class="ip-name">领航船长</div>
+              <div class="ip-line">欢迎登船！今天由我带你从 0 到 1 复盘航海游戏 1.0。</div>
             </div>
           </div>
         </div>
@@ -122,7 +112,6 @@
         <div class="hero-stage reveal">
           <div class="hero-sunburst"></div>
           <div class="hero-phone-wrap" data-tilt>
-            <span class="live-pill"><i></i>LIVE GAMEPLAY</span>
             <div class="phone-frame">
               <video autoplay loop muted playsinline poster="./img/s02-port-overlay.jpg" src="./media/videos/01-loading.mp4"></video>
             </div>
@@ -147,57 +136,57 @@
         <div class="reveal">
           <div class="chapter-meta">
             <span class="chapter-num">02</span>
-            <span class="chapter-tag">ACT I · 启航前</span>
+            <span class="chapter-tag">启航前</span>
           </div>
           <h2 class="chapter-title">业务背景与设计目标</h2>
-          <p class="chapter-lead">在 Xena 语聊房场景中，延续已验证的下注心智，用更完整的世界观与故事体验撬动参与度与平台收益。</p>
+          <p class="chapter-lead">在语聊房场景中延续已验证的下注心智，用更完整的世界观与故事体验撬动参与度与平台收益。</p>
         </div>
 
         <div class="bg-grid">
           <div class="funnel-stack reveal">
             <div class="glass-card funnel-card">
               <div class="funnel-label">业务背景</div>
-              <p class="funnel-text">当前 Xena 平台缺少世界观更加完整的轻互动游戏；线上过往游戏中 <strong>Greedy Cat</strong> 下注和留存都较好，希望在其下注玩法基础上提升故事观与整体游戏体验，提升用户参与度，为平台带来收益。</p>
+              <p class="funnel-text">当前平台缺少世界观更完整的轻互动游戏；希望在过往已验证的下注玩法基础上，提升故事观与整体体验。</p>
             </div>
             <div class="glass-card funnel-card goal">
               <div class="funnel-label">业务目标</div>
-              <p class="funnel-text">验证 MVP 版本的<strong>用户参与度</strong>与<strong>用户参与的下注量级</strong>。</p>
+              <p class="funnel-text">验证初版产品的<strong>用户参与度</strong>与<strong>下注量级</strong>。</p>
             </div>
             <div class="glass-card funnel-card design">
               <div class="funnel-label">设计目标</div>
               <div class="design-pills">
                 <span class="design-pill">提升游戏体验</span>
-                <span style="color:var(--text-muted);font-weight:700;">+</span>
-                <span class="design-pill">MVP 版本建立</span>
+                <span style="color:rgba(255,255,255,0.4);font-weight:700;">+</span>
+                <span class="design-pill">初版框架建立</span>
               </div>
             </div>
           </div>
 
           <div class="dual-phones reveal">
             <div class="phone-frame" data-tilt>
-              <img src="./img/s02-xena-room.jpg" alt="Xena 语聊房入口" class="zoomable" />
+              <img src="./img/s02-xena-room.jpg" alt="语聊房入口" class="zoomable" />
             </div>
             <div class="phone-frame" data-tilt>
-              <img src="./img/s02-port-overlay.jpg" alt="Port Market 房间内拉起效果" class="zoomable" />
+              <img src="./img/s02-port-overlay.jpg" alt="房间内拉起效果" class="zoomable" />
             </div>
           </div>
         </div>
 
         <div class="challenges-grid reveal">
           <div class="glass-card challenge-card">
-            <div class="challenge-idx">CHALLENGE 01</div>
+            <div class="challenge-idx">挑战 01</div>
             <h4>无直接竞品可参考</h4>
-            <p>直播间与语聊房常驻游戏多为简单抽奖、转盘或运营活动，内容化下注游戏极少；捕鱼、台球、消消乐、矿工各有不同玩法与视觉观，缺少直接对标。</p>
+            <p>语聊房常驻游戏多为简单抽奖或转盘，内容化下注游戏极少，缺少直接对标。</p>
           </div>
           <div class="glass-card challenge-card">
-            <div class="challenge-idx">CHALLENGE 02</div>
+            <div class="challenge-idx">挑战 02</div>
             <h4>方案推进与成本博弈</h4>
-            <p>前期在下注页与抽奖页提供了体验更优的设计方案，但在与产品推进中，抽奖页因研发成本考量暂未推进，需要在约束内寻找最优解。</p>
+            <p>前期在下注页与抽奖页提供了更优方案，因研发成本约束，需在限定条件下寻找最优解。</p>
           </div>
           <div class="glass-card challenge-card">
-            <div class="challenge-idx">CHALLENGE 03</div>
-            <h4>全球化 IP 理解门槛</h4>
-            <p>面向中东、南亚等全球多区域用户，前期对全球化 IP 打造与跨文化审美偏好理解仍需持续补齐。</p>
+            <div class="challenge-idx">挑战 03</div>
+            <h4>全球化形象理解门槛</h4>
+            <p>面向中东、南亚等全球多区域用户，跨文化审美与形象认知门槛需持续补齐。</p>
           </div>
         </div>
       </div>
@@ -288,8 +277,8 @@
 
         <div class="principles-bar reveal">
           <div class="glass-card principle-item"><span class="principle-dot"></span>包容性符合全球用户的审美</div>
-          <div class="glass-card principle-item"><span class="principle-dot" style="background:var(--accent-gold);"></span>IP 设计时避免出现较为明显的地区特征</div>
-          <div class="glass-card principle-item"><span class="principle-dot" style="background:var(--accent-emerald);"></span>整体质感高度符合 Xena 平台风格</div>
+          <div class="glass-card principle-item"><span class="principle-dot"></span>角色设计避免明显地区特征</div>
+          <div class="glass-card principle-item"><span class="principle-dot"></span>整体质感高度贴合平台风格</div>
         </div>
       </div>
     </section>
@@ -301,25 +290,25 @@
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num gold">05</span>
-            <span class="chapter-tag">玩法策略升级 · 风浪博弈</span>
+            <span class="chapter-num">05</span>
+            <span class="chapter-tag">玩法策略升级</span>
           </div>
           <h2 class="chapter-title">从「单调三步」到「倍率波动」的乐趣跃迁</h2>
-          <p class="chapter-lead">在 Greedy Cat 已跑通的「下注 → 抽奖 → 开奖」基础上，Port Market 在航行途中引入<strong>「倍率变化」</strong>机制，显著放大过程悬念与情绪起伏。</p>
+          <p class="chapter-lead">在已跑通的「下注 → 抽奖 → 开奖」基础上，航行途中引入<strong>「倍率变化」</strong>机制，显著放大过程悬念与情绪起伏。</p>
         </div>
 
         <div class="strategy-grid">
           <div class="compare-phones reveal">
             <div class="compare-phone-col">
-              <div class="label">Greedy Cat（过往标杆）</div>
+              <div class="label">过往标杆</div>
               <div class="phone-frame" data-tilt>
-                <img src="./img/s05-greedy-cat.jpg" alt="Greedy Cat 界面" class="zoomable" />
+                <img src="./img/s05-greedy-cat.jpg" alt="过往标杆界面" class="zoomable" />
               </div>
             </div>
             <div class="compare-phone-col highlight">
-              <div class="label">Port Market（全新升级）</div>
-              <div class="phone-frame" data-tilt style="border:1px solid rgba(245,184,65,0.45);">
-                <img src="./img/s05-port-market.jpg" alt="Port Market 界面" class="zoomable" />
+              <div class="label">全新升级</div>
+              <div class="phone-frame" data-tilt>
+                <img src="./img/s05-port-market.jpg" alt="航海游戏界面" class="zoomable" />
               </div>
             </div>
           </div>
@@ -327,8 +316,8 @@
           <div class="flow-compare reveal">
             <div class="glass-card flow-box">
               <div class="flow-box-head">
-                <h4 style="color:var(--text-secondary);">Greedy Cat · 3 步固定循环</h4>
-                <span style="font-size:12px;color:var(--text-muted);">过程扁平</span>
+                <h4 style="color:rgba(255,255,255,0.75);">过往玩法 · 3 步固定循环</h4>
+                <span style="font-size:12px;color:rgba(255,255,255,0.48);">过程扁平</span>
               </div>
               <div class="flow-steps">
                 <div class="flow-node">下注</div>
@@ -339,22 +328,22 @@
               </div>
             </div>
 
-            <div class="glass-card flow-box" style="background:rgba(245,184,65,0.07);">
+            <div class="glass-card flow-box">
               <div class="flow-box-head">
-                <h4 style="color:#fde68a;">Port Market · 4 步动态循环</h4>
+                <h4 style="color:#ffffff;">航海游戏 · 4 步动态循环</h4>
                 <span class="live-odds-ticker">实时波动 · <strong id="live-odds-val" class="odds-default">10X</strong></span>
               </div>
               <div class="flow-steps">
                 <div class="flow-node">下注</div>
                 <span class="flow-arrow">→</span>
-                <div class="flow-node star">⚡ 倍率变化</div>
+                <div class="flow-node star">倍率变化</div>
                 <span class="flow-arrow">→</span>
                 <div class="flow-node">抽奖</div>
                 <span class="flow-arrow">→</span>
                 <div class="flow-node">开奖</div>
               </div>
-              <p style="font-size:13.5px;color:var(--text-secondary);margin-top:16px;">
-                ↑ 在航行阶段叠加突发天气与市场事件，触发赔率实时涨跌，极大<strong style="color:#fef08a;">提升游戏趣味性</strong>与房间讨论感。
+              <p style="font-size:13.5px;color:rgba(255,255,255,0.72);margin-top:16px;">
+                在航行阶段叠加突发天气与市场事件，触发赔率实时涨跌，显著<strong style="color:#ffffff;">提升趣味性</strong>与房间讨论感。
               </p>
             </div>
 
@@ -362,7 +351,7 @@
             <div class="ip-guide" style="margin-top:4px;" data-ip-lines="报告船长！前方突发风暴，港口抢购订单涌入，倍率正在剧烈波动！|正是这一步「倍率变化」，把平淡的等待变成了全房尖叫的高潮。">
               <img src="./img/game/sailor.png" alt="水手" class="ip-guide-avatar" />
               <div class="ip-bubble">
-                <div class="ip-name">SAILOR · 瞭望水手</div>
+                <div class="ip-name">瞭望水手</div>
                 <div class="ip-line">报告船长！前方突发风暴，港口抢购订单涌入，倍率正在剧烈波动！</div>
               </div>
             </div>
@@ -402,8 +391,8 @@
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num coral">07</span>
-            <span class="chapter-tag">ACT II · 破题</span>
+            <span class="chapter-num">07</span>
+            <span class="chapter-tag">破题</span>
           </div>
           <h2 class="chapter-title">设计如何提升游戏体验？</h2>
           <p class="statement-pre">除了好看的视觉、丝滑的动画，我们还能做什么？</p>
@@ -463,10 +452,10 @@
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num gold">09</span>
+            <span class="chapter-num">09</span>
             <span class="chapter-tag">心理学方法论</span>
           </div>
-          <h2 class="chapter-title">峰终定律 · Peak-End Rule</h2>
+          <h2 class="chapter-title">峰终定律</h2>
           <p class="chapter-lead">点击下方曲线中的「峰值」或「终值」节点，查看大脑如何决定一段体验的最终记忆。</p>
         </div>
 
@@ -494,9 +483,9 @@
                   </filter>
                 </defs>
                 <line x1="40" y1="145" x2="650" y2="145" stroke="rgba(148,197,255,0.22)" stroke-dasharray="4 6" />
-                <text x="12" y="46" fill="#fda4af" font-size="11" font-weight="700">很好</text>
-                <text x="12" y="149" fill="#9fb3cc" font-size="11">平淡</text>
-                <text x="12" y="232" fill="#647b96" font-size="11">很差</text>
+                <text x="12" y="46" fill="#ffffff" font-size="11" font-weight="700">很好</text>
+                <text x="12" y="149" fill="rgba(255,255,255,0.62)" font-size="11">平淡</text>
+                <text x="12" y="232" fill="rgba(255,255,255,0.42)" font-size="11">很差</text>
 
                 <path id="peak-curve-path" d="M46 145 C82 95, 108 205, 145 182 C178 160, 204 202, 238 188 C268 175, 290 120, 318 148 C346 176, 368 210, 392 175 C418 135, 434 38, 456 38 C478 38, 495 198, 526 184 C558 170, 582 212, 608 165 C622 140, 632 108, 642 96"
                   stroke="url(#peakGrad)" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)" />
@@ -504,13 +493,13 @@
                 <g class="peak-node" data-peak="peak">
                   <circle cx="456" cy="38" r="24" fill="rgba(245,184,65,0.18)" stroke="#f5b841" stroke-width="1.6" stroke-dasharray="3 3" />
                   <circle cx="456" cy="38" r="8" fill="#fef08a" />
-                  <text x="456" y="10" text-anchor="middle" fill="#fef08a" font-size="13.5" font-weight="800">峰值 PEAK</text>
+                  <text x="456" y="10" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">峰值</text>
                 </g>
 
                 <g class="peak-node" data-peak="end">
                   <circle cx="642" cy="96" r="22" fill="rgba(251,77,108,0.2)" stroke="#fb4d6c" stroke-width="1.6" stroke-dasharray="3 3" />
                   <circle cx="642" cy="96" r="8" fill="#fda4af" />
-                  <text x="642" y="66" text-anchor="middle" fill="#fecdd3" font-size="13.5" font-weight="800">终值 END</text>
+                  <text x="642" y="66" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">终值</text>
                 </g>
               </svg>
             </div>
@@ -636,11 +625,11 @@
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num emerald">11</span>
-            <span class="chapter-tag">ACT III · 雕琢 · 信息效率</span>
+            <span class="chapter-num">11</span>
+            <span class="chapter-tag">信息效率梳理</span>
           </div>
           <h2 class="chapter-title">框架布局的梳理 · 从原型出发</h2>
-          <p class="chapter-lead">面对早期产品原型（Oasis Market），我们提出核心效率命题：<strong>「如何通过对信息的梳理，让用户快速理解，在短时间内快速做出决策？」</strong></p>
+          <p class="chapter-lead">面对早期产品原型，我们提出核心效率命题：<strong>「如何通过信息梳理，让用户快速理解并在短时间内完成决策？」</strong></p>
         </div>
 
         <div class="oasis-strip reveal">
@@ -656,23 +645,23 @@
     <!-- ================================================================
          CHAPTER 13 · BEFORE: INFORMATION LAYER DECONSTRUCTION (Figma P13)
          ================================================================ -->
-    <section class="chapter" id="ch-13" data-title="下注页 · 信息层拆解（Before 诊断）" data-act="3" data-weather="harbor" data-glow="rgba(37,99,235,0.20)" data-glow2="rgba(251,77,108,0.14)">
+    <section class="chapter" id="ch-13" data-title="下注页 · 信息层拆解" data-act="3" data-weather="harbor" data-glow="rgba(37,99,235,0.20)" data-glow2="rgba(251,77,108,0.14)">
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num coral">12</span>
-            <span class="chapter-tag">下注页 · 信息层拆解（BEFORE 诊断）</span>
+            <span class="chapter-num">12</span>
+            <span class="chapter-tag">下注页 · 信息层拆解</span>
           </div>
           <h2 class="chapter-title">拆解原型：为什么用户看一眼就觉得「累」？</h2>
-          <p class="chapter-lead">把产品原型（Oasis Market）剥离视觉皮肤、还原成信息骨架后可以清晰看到：<strong>5 层重模块从头到脚塞满整屏</strong>，不仅认知负荷重，更把「游戏氛围与视觉区」彻底挤压殆尽。（悬停或点击任意层级，两侧真机与骨架同步高亮）</p>
+          <p class="chapter-lead">把产品原型剥离视觉皮肤、还原成信息骨架后可以看到：<strong>5 层重模块从头到脚塞满整屏</strong>，认知负荷重，几乎没有游戏氛围展示空间。（悬停或点击任意层级，两侧真机与骨架同步高亮）</p>
         </div>
 
         <div class="xray-stage reveal">
           <!-- Column 1: Full Uncropped Before UI with Exact Spatial Layer Bands -->
           <div>
             <div class="xray-col-label">
-              <span>BEFORE · 原型信息层透视</span>
-              <button data-zoom-src="./img/s12-oasis-1.jpg" style="color:#93c5fd;font-size:11px;font-weight:700;">⤢ 放大原图</button>
+              <span>原型信息层透视</span>
+              <button data-zoom-src="./img/s12-oasis-1.jpg" style="color:rgba(255,255,255,0.72);font-size:11px;font-weight:600;">放大原图</button>
             </div>
             <div class="xray-phone" id="before-xray-phone">
               <img src="./img/s12-oasis-1.jpg" alt="Oasis Market 下注页原型" class="base-ui" />
@@ -769,11 +758,11 @@
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num emerald">13</span>
-            <span class="chapter-tag">框架减负 · 强化游戏氛围（AFTER 重构）</span>
+            <span class="chapter-num">13</span>
+            <span class="chapter-tag">框架减负 · 强化游戏氛围</span>
           </div>
           <h2 class="chapter-title">5 层 → 2 层：释放舞台，高频操作落入拇指热区</h2>
-          <p class="chapter-lead">缩减框架模块、拉开层次聚焦主次、提升游戏视觉氛围、强化按钮点击感——结合语聊房<strong>左右单手持握热区</strong>，把 5 层冗余收敛为极简 2 层操作区，将中段 55% 视野完全归还给大航海世界观。</p>
+          <p class="chapter-lead">缩减框架模块、拉开层次聚焦主次、提升游戏视觉氛围——结合语聊房<strong>左右单手持握热区</strong>，把 5 层冗余收敛为极简 2 层操作区，将中段 55% 视野完全归还给大航海世界观。</p>
         </div>
 
         <div class="xray-after-stage reveal">
@@ -781,7 +770,7 @@
           <div class="glass-card ergo-card">
             <div class="xray-col-label" style="margin-bottom:2px;">
               <span>人体工学依据</span>
-              <span style="color:#6ee7b7;">单手热区</span>
+              <span>单手热区</span>
             </div>
             <div class="ergo-imgs">
               <div class="ergo-img-wrap">
@@ -794,18 +783,18 @@
               </div>
             </div>
             <div class="ergo-legend">
-              <span style="color:#fb7185;">● OW 难触</span>
-              <span style="color:#fbbf24;">● STRETCH</span>
-              <span style="color:#34d399;">● NATURAL</span>
+              <span style="color:#fb7185;">● 难触区</span>
+              <span style="color:#fbbf24;">● 边缘区</span>
+              <span style="color:#34d399;">● 自然区</span>
             </div>
-            <button class="hud-btn" id="toggle-heat-btn" style="width:100%;justify-content:center;">🔥 在实机上叠加热区验证</button>
+            <button class="hud-btn" id="toggle-heat-btn" style="width:100%;justify-content:center;">在实机上叠加热区验证</button>
           </div>
 
-          <!-- Column 2: After 2-Layer Wireframe Skeleton (Visual Proof of Breathing Room!) -->
+          <!-- Column 2: After 2-Layer Wireframe Skeleton -->
           <div>
             <div class="xray-col-label">
-              <span>AFTER 骨架</span>
-              <span style="color:#6ee7b7;">5 → 2 层</span>
+              <span>重构骨架</span>
+              <span>5 → 2 层</span>
             </div>
             <div class="wireframe-box after-wf" id="after-wf">
               <div class="wf-block green active" data-alayer="1" style="height:17%;padding:5px;display:flex;flex-direction:column;gap:5px;">
@@ -816,7 +805,7 @@
                 <span style="width:72%;height:42%;margin:0 auto;background:rgba(110,231,183,0.24);border-radius:4px;"></span>
               </div>
               <div class="wf-block open-sky" data-alayer="2">
-                <span>★ 全开放世界观舞台<br/>视觉氛围指数级提升</span>
+                <span>全开放世界观舞台<br/>视觉氛围指数级提升</span>
               </div>
               <div class="wf-block green" data-alayer="3" style="height:32%;padding:5px;display:flex;flex-direction:column;gap:5px;">
                 <div class="wf-grid-2" style="padding:0;flex:1;">
@@ -833,11 +822,11 @@
           <!-- Column 3: Full Uncropped After UI with Exact Spatial Green/Gold Bands -->
           <div>
             <div class="xray-col-label">
-              <span>AFTER · 终稿透视</span>
-              <button data-zoom-src="./img/s11-step-2.jpg" style="color:#fde68a;font-size:11px;font-weight:700;">⤢ 放大原图</button>
+              <span>终稿透视</span>
+              <button data-zoom-src="./img/s11-step-2.jpg" style="color:rgba(255,255,255,0.72);font-size:11px;font-weight:600;">放大原图</button>
             </div>
             <div class="xray-phone after-phone" id="after-xray-phone">
-              <img src="./img/s11-step-2.jpg" alt="Port Market 终稿下注页" class="base-ui" />
+              <img src="./img/s11-step-2.jpg" alt="终稿下注页" class="base-ui" />
               <img src="./img/s14-thumb-1.jpg" alt="单手持握热区叠加" class="thumb-heat" />
               <div class="ui-band green active" data-alayer="1" style="top:1%;height:18%;"><span class="band-tag">01</span></div>
               <div class="ui-band gold-stage" data-alayer="2" style="top:20%;height:43.5%;"><span class="band-tag">★</span></div>
@@ -849,7 +838,7 @@
           <div class="xray-inspector">
             <div class="xray-row green-row active" data-alayer="1">
               <span class="xray-badge">01</span>
-              <div class="xray-row-body"><strong>顶部 · 功能操作区（低频收拢）</strong><span>Logo、金币余额、三段式航程进度与倒计时轻量化悬浮，置于顶部 OW 难触区，不干扰画面</span></div>
+              <div class="xray-row-body"><strong>顶部 · 功能操作区（低频收拢）</strong><span>标识、金币余额、三段式航程进度与倒计时轻量化悬浮，置于顶部难触区，不干扰画面</span></div>
             </div>
             <div class="xray-row gold-row" data-alayer="2">
               <span class="xray-badge">★</span>
@@ -857,7 +846,7 @@
             </div>
             <div class="xray-row green-row" data-alayer="3">
               <span class="xray-badge">02</span>
-              <div class="xray-row-body"><strong>底部 · 高频下注区（精准落入 Natural 热区）</strong><span>4 大高饱和立体水果下注按钮 + 单注气泡 + 紧凑历史开奖条一体聚焦，单手拇指盲点即可完成决策</span></div>
+              <div class="xray-row-body"><strong>底部 · 高频下注区（落入自然热区）</strong><span>4 大高饱和立体水果下注按钮 + 单注气泡 + 紧凑历史开奖条一体聚焦，单手拇指即可完成决策</span></div>
             </div>
           </div>
         </div>
@@ -904,21 +893,21 @@
             <div class="glass-card polish-card">
               <div class="polish-card-head">
                 <h4>整页构图演进：产品推荐方案 → 设计内部探索 → 开放港湾终稿</h4>
-                <span>🔍 点击放大</span>
+                <span>点击放大</span>
               </div>
               <img src="./img/s15-full-iterations.jpg" alt="首页多方案打磨" class="zoomable" />
             </div>
             <div class="glass-card polish-card">
               <div class="polish-card-head">
                 <h4>底部下注区组件打磨：形态、信息密度与点击欲平衡</h4>
-                <span>🔍 点击放大</span>
+                <span>点击放大</span>
               </div>
               <img src="./img/s15-bottom-bar.jpg" alt="底部下注区迭代" class="zoomable" />
             </div>
             <div class="glass-card polish-card">
               <div class="polish-card-head">
                 <h4>顶部功能操作区打磨：去框化、释放天空与风车视觉呼吸感</h4>
-                <span>🔍 点击放大</span>
+                <span>点击放大</span>
               </div>
               <img src="./img/s15-top-bar.jpg" alt="顶部操作区迭代" class="zoomable" />
             </div>
@@ -929,7 +918,7 @@
           <div class="glass-card polish-card">
             <div class="polish-card-head">
               <h4>产品原型 → 设计过程（转盘 / 羊皮卷 / 弹窗多稿）→ 最终确定方案</h4>
-              <span>🔍 点击放大</span>
+              <span>点击放大</span>
             </div>
             <img src="./img/s16-matrix.jpg" alt="倍率变动、开奖阶段、开奖结果多方案打磨" class="zoomable" />
           </div>
@@ -947,18 +936,18 @@
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num gold">15</span>
-            <span class="chapter-tag">世界观完善与补齐 · 动态天光天气剧场</span>
+            <span class="chapter-num">15</span>
+            <span class="chapter-tag">世界观完善与补齐</span>
           </div>
           <h2 class="chapter-title">用天光与海况流转，串联完整航海四幕</h2>
-          <p class="chapter-lead">移动鼠标或点击下方任意一幕，整屏背景与实时天气特效将从<strong>晨曦晴空 → 暴风骤雨 → 黄金黄昏 → 灯火港湾</strong>即时切换。</p>
+          <p class="chapter-lead">移动鼠标或点击下方任意一幕，背景与天气特效将从<strong>晨曦晴空 → 暴风骤雨 → 黄金黄昏 → 灯火港湾</strong>即时切换。</p>
         </div>
 
         <div class="worldview-grid reveal">
           <div class="act-card active" data-tilt data-bg="./img/s17-act1-load.jpg" data-video-zoom="./media/videos/wv-act1.mp4" data-weather="harbor" data-sky="rgba(56,189,248,0.28)" data-sky2="rgba(14,165,233,0.16)">
             <video autoplay loop muted playsinline poster="./img/s17-act1-load.jpg" src="./media/videos/wv-act1.mp4"></video>
             <div class="act-card-info">
-              <div class="act-card-num">ACT 01 · MORNING HARBOR</div>
+              <div class="act-card-num">第一幕 · 晨曦港湾</div>
               <div class="act-card-title">选品装货</div>
               <div class="act-card-desc">明朗海岛港湾，挑选高潜力货物装船启航</div>
             </div>
@@ -967,7 +956,7 @@
           <div class="act-card" data-tilt data-bg="./img/s17-act2-sail.jpg" data-video-zoom="./media/videos/wv-act2.mp4" data-weather="storm" data-sky="rgba(37,99,235,0.32)" data-sky2="rgba(56,189,248,0.20)">
             <video autoplay loop muted playsinline poster="./img/s17-act2-sail.jpg" src="./media/videos/wv-act2.mp4"></video>
             <div class="act-card-info">
-              <div class="act-card-num">ACT 02 · STORMY VOYAGE</div>
+              <div class="act-card-num">第二幕 · 风浪远航</div>
               <div class="act-card-title">破浪远航</div>
               <div class="act-card-desc">乘风破浪与突发风暴事件，触发倍率实时波动</div>
             </div>
@@ -976,7 +965,7 @@
           <div class="act-card" data-tilt data-bg="./img/s17-act3-dusk.jpg" data-video-zoom="./media/videos/wv-act3.mp4" data-weather="dusk" data-sky="rgba(245,158,11,0.30)" data-sky2="rgba(251,77,108,0.18)">
             <video autoplay loop muted playsinline poster="./img/s17-act3-dusk.jpg" src="./media/videos/wv-act3.mp4"></video>
             <div class="act-card-info">
-              <div class="act-card-num">ACT 03 · GOLDEN DUSK</div>
+              <div class="act-card-num">第三幕 · 黄金黄昏</div>
               <div class="act-card-title">黄昏到港</div>
               <div class="act-card-desc">暖金晚霞笼罩贸易港，商人现身迎接货船靠岸</div>
             </div>
@@ -985,7 +974,7 @@
           <div class="act-card" data-tilt data-bg="./img/s17-act4-reveal.jpg" data-weather="dusk" data-sky="rgba(234,88,12,0.28)" data-sky2="rgba(254,240,138,0.22)">
             <img src="./img/s17-act4-reveal.jpg" alt="行情揭秘" class="zoomable" />
             <div class="act-card-info">
-              <div class="act-card-num">ACT 04 · HARBOR REVEAL</div>
+              <div class="act-card-num">第四幕 · 灯火揭秘</div>
               <div class="act-card-title">行情揭秘</div>
               <div class="act-card-desc">灯火聚焦商队收购出价，悬念瞬间引爆开奖</div>
             </div>
@@ -1001,26 +990,26 @@
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num gold">16</span>
-            <span class="chapter-tag">视觉 · 听觉 · 动效 · 现场实机体验</span>
+            <span class="chapter-num">16</span>
+            <span class="chapter-tag">视觉 · 听觉 · 动效 · 实机体验</span>
           </div>
           <h2 class="chapter-title">别只听我说——现场玩一局「航海集市」</h2>
-          <p class="chapter-lead">把我们打磨的按钮回弹、赔率跳动、屏幕微震、3D 金币粒子爆炸与 <strong>8 条线上真实游戏原声</strong>融进同一块实机交互台，让评审亲手感受「峰终爽感」。</p>
+          <p class="chapter-lead">把按钮回弹、赔率跳动、屏幕微震、金币粒子爆炸与 <strong>8 条真实游戏原声</strong>融进同一块实机交互台，亲手体验完整闭环。</p>
         </div>
 
         <div class="playable-grid reveal">
-          <!-- Playable Port Market Mini Simulator (Real Figma Cutouts!) -->
+          <!-- Playable Port Market Mini Simulator — Flat & Clean, Zero Nested Boxes -->
           <div class="glass-card sim-cabinet">
             <div class="sim-topbar">
               <div class="sim-wallet">
-                <img src="./img/game/merchant.png" alt="" style="width:32px;height:32px;object-fit:contain;border-radius:50%;" />
+                <img src="./img/game/merchant.png" alt="" style="width:30px;height:30px;object-fit:contain;border-radius:50%;" />
                 <span id="sim-balance">99,000</span>
               </div>
               <div class="sim-stage-icons" id="sim-stage-icons">
                 <img src="./img/game/icon-crate.png" alt="装货" class="on" data-stage="0" />
-                <span style="color:var(--text-muted);font-size:10px;">···</span>
+                <span style="color:rgba(255,255,255,0.3);font-size:10px;">···</span>
                 <img src="./img/game/icon-ship.png" alt="航行" data-stage="1" />
-                <span style="color:var(--text-muted);font-size:10px;">···</span>
+                <span style="color:rgba(255,255,255,0.3);font-size:10px;">···</span>
                 <img src="./img/game/icon-chest.png" alt="开奖" data-stage="2" />
               </div>
               <span class="sim-status-pill" id="sim-phase">点击水果下注</span>
@@ -1029,22 +1018,22 @@
             <div class="game-btn-grid" id="sim-fruit-grid">
               <button class="pm-btn state-bet" data-fruit="0">
                 <img src="./img/game/fruit-pineapple.png" alt="菠萝" class="pm-fruit" />
-                <span><span class="pm-small">Expected Odds</span><span class="pm-odds odds-default" data-odds>3.8X</span></span>
+                <span><span class="pm-small">预计倍率</span><span class="pm-odds odds-default" data-odds>3.8X</span></span>
                 <span class="pm-bet-tag">0</span>
               </button>
               <button class="pm-btn state-bet" data-fruit="1">
                 <img src="./img/game/fruit-banana.png" alt="香蕉" class="pm-fruit" />
-                <span><span class="pm-small">Expected Odds</span><span class="pm-odds odds-default" data-odds>5.2X</span></span>
+                <span><span class="pm-small">预计倍率</span><span class="pm-odds odds-default" data-odds>5.2X</span></span>
                 <span class="pm-bet-tag">0</span>
               </button>
               <button class="pm-btn state-bet" data-fruit="2">
                 <img src="./img/game/fruit-watermelon.png" alt="西瓜" class="pm-fruit" />
-                <span><span class="pm-small">Expected Odds</span><span class="pm-odds odds-default" data-odds>9.1X</span></span>
+                <span><span class="pm-small">预计倍率</span><span class="pm-odds odds-default" data-odds>9.1X</span></span>
                 <span class="pm-bet-tag">0</span>
               </button>
               <button class="pm-btn state-bet" data-fruit="3">
                 <img src="./img/game/fruit-apple.png" alt="苹果" class="pm-fruit" />
-                <span><span class="pm-small">Expected Odds</span><span class="pm-odds odds-default" data-odds>2.4X</span></span>
+                <span><span class="pm-small">预计倍率</span><span class="pm-odds odds-default" data-odds>2.4X</span></span>
                 <span class="pm-bet-tag">0</span>
               </button>
             </div>
@@ -1052,7 +1041,7 @@
             <div class="sim-action-row">
               <button class="btn-spin" id="sim-sail-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;">
                 <img src="./img/game/icon-ship.png" alt="" style="width:20px;height:20px;object-fit:contain;" />
-                <span>起航波动 & 到港开奖</span>
+                <span>起航波动与到港开奖</span>
               </button>
               <button class="hud-btn" id="sim-lose-btn" title="展示未中奖时的温和情绪安抚">未中奖态</button>
               <button class="hud-btn" id="sim-burst-btn" title="直接触发中奖爆金光特效">爆金光</button>
@@ -1060,78 +1049,75 @@
 
             <div class="sim-merchant-row" id="sim-merchant-row">
               <img src="./img/game/merchant.png" alt="港口商人" class="sim-merchant-img" id="sim-merchant-img" />
-              <div class="sim-merchant-text" id="sim-banner">港口商人已就位：点击水果下注（-1,000），起航体验完整视听闭环！</div>
+              <div class="sim-merchant-text" id="sim-banner">点击水果下注（-1,000），起航体验完整视听闭环。</div>
             </div>
           </div>
 
-          <!-- Figma Spec & Lilita One Typography -->
-          <div class="glass-card" style="padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+          <!-- Figma Spec & Typography — Flat & Clean -->
+          <div class="glass-card" style="padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
             <div>
-              <h3 style="font-size:17px;font-weight:800;margin-bottom:4px;">造型四态规范 & 字体选用 · Lilita One</h3>
-              <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">圆润厚重、高识别度数字张力，在小屏高饱和场景中一眼锁定倍率变化</p>
+              <h3 style="font-size:17px;font-weight:800;margin-bottom:4px;color:#ffffff;">造型四态规范与字体选用</h3>
+              <p style="font-size:13px;color:rgba(255,255,255,0.68);margin-bottom:10px;">圆润厚重、高识别度数字张力，在小屏高饱和场景中一眼锁定倍率变化</p>
               <div class="font-specimen">
                 <div class="big">CONGRATULATIONS</div>
                 <div class="nums">0123456789 · 56,000 · 9.1X</div>
               </div>
             </div>
             <img src="./img/s18-buttons.png" alt="按钮四态规范" class="zoomable" style="border-radius:12px;background:#f8fafc;padding:8px;" />
-            <img src="./img/s18-typography.jpg" alt="Lilita One 实战切片" class="zoomable" style="border-radius:12px;" />
+            <img src="./img/s18-typography.jpg" alt="字体实战切片" class="zoomable" style="border-radius:12px;" />
           </div>
         </div>
 
-        <!-- 6-Stage Real Launch Video Cinema + 8 Real MP3 Soundboard -->
+        <!-- 6-Stage Real Launch Video Cinema + Simplified Soundboard -->
         <div class="glass-card theater-wrap reveal">
           <div class="theater-grid">
             <div class="theater-phone">
               <div class="phone-frame" data-tilt>
-                <video id="stage-video" controls playsinline preload="metadata" src="./media/videos/01-loading.mp4"></video>
+                <video id="stage-video" controls playsinline preload="metadata" poster="./img/s02-port-overlay.jpg" src="./media/videos/01-loading.mp4"></video>
               </div>
             </div>
 
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-                <div class="chapter-meta" style="margin-bottom:0;">
-                  <span class="chapter-num">LIVE CINEMA</span>
-                  <span class="chapter-tag">上线实机视频剧场（6 大阶段）</span>
-                </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+                <span style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.56);">上线实机视频剧场</span>
                 <button class="hud-btn" id="auto-tour-video">▶ 连播完整 6 幕流程</button>
               </div>
-              <h3 id="video-stage-title" style="font-size:23px;font-weight:900;margin-bottom:6px;">01 · 装货（下注阶段）</h3>
-              <p id="video-stage-desc" style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">
+              <h3 id="video-stage-title" style="font-size:23px;font-weight:900;margin-bottom:6px;color:#ffffff;">01 · 装货（下注阶段）</h3>
+              <p id="video-stage-desc" style="font-size:14px;color:rgba(255,255,255,0.72);margin-bottom:20px;">
                 开放港湾场景搭配底部自然热区下注按钮，每次点击触发清脆金币消耗与落袋反馈。
               </p>
 
               <div class="video-tabs">
                 <button class="vtab-btn active" data-vidx="0" data-video="./media/videos/01-loading.mp4" data-vtitle="01 · 装货（下注阶段）" data-vdesc="开放港湾场景搭配底部自然热区下注按钮，每次点击触发清脆金币消耗与落袋反馈。">
-                  <span class="vtab-num">STAGE 01</span><span class="vtab-name">装货下注</span>
+                  <span class="vtab-num">阶段 01</span><span class="vtab-name">装货下注</span>
                 </button>
                 <button class="vtab-btn" data-vidx="1" data-video="./media/videos/02-sailing-normal.mp4" data-vtitle="02 · 航行 · 正常出行" data-vdesc="货船驶离港口乘风破浪，海面波纹与船体摇曳强化沉浸式航海故事感。">
-                  <span class="vtab-num">STAGE 02</span><span class="vtab-name">航行 · 正常出行</span>
+                  <span class="vtab-num">阶段 02</span><span class="vtab-name">航行 · 正常出行</span>
                 </button>
                 <button class="vtab-btn" data-vidx="2" data-video="./media/videos/03-sailing-event.mp4" data-vtitle="03 · 航行 · 突发事件" data-vdesc="航途中触发突发海况与市场行情快报，实时改写各货物倍率，情绪迅速爬坡。">
-                  <span class="vtab-num">STAGE 03</span><span class="vtab-name">航行 · 突发事件</span>
+                  <span class="vtab-num">阶段 03</span><span class="vtab-name">航行 · 突发事件</span>
                 </button>
                 <button class="vtab-btn" data-vidx="3" data-video="./media/videos/04-arrival-draw.mp4" data-vtitle="04 · 到港抽奖" data-vdesc="黄昏靠岸，港口商人揭晓最终收购货物，伴随快速闪动与叠加音效推高悬念。">
-                  <span class="vtab-num">STAGE 04</span><span class="vtab-name">到港抽奖</span>
+                  <span class="vtab-num">阶段 04</span><span class="vtab-name">到港抽奖</span>
                 </button>
                 <button class="vtab-btn" data-vidx="4" data-video="./media/videos/05-win.mp4" data-vtitle="05 · 恭喜中奖（峰终释放）" data-vdesc="暖金光效爆发、金币雨倾泻、四重胜利音效叠加，将大脑记忆峰值彻底拉满。">
-                  <span class="vtab-num">STAGE 05</span><span class="vtab-name">恭喜中奖</span>
+                  <span class="vtab-num">阶段 05</span><span class="vtab-name">恭喜中奖</span>
                 </button>
-                <button class="vtab-btn" data-vidx="5" data-video="./media/videos/06-keep-it-up.mp4" data-vtitle="06 · 再接再厉" data-vdesc="清爽蓝调柔和缓冲未中奖挫败感，商人角色温和鼓励，自然衔接下一轮 60s 循环。">
-                  <span class="vtab-num">STAGE 06</span><span class="vtab-name">再接再厉</span>
+                <button class="vtab-btn" data-vidx="5" data-video="./media/videos/06-keep-it-up.mp4" data-vtitle="06 · 再接再厉" data-vdesc="清爽蓝调柔和缓冲未中奖挫败感，商人角色温和鼓励，自然衔接下一轮循环。">
+                  <span class="vtab-num">阶段 06</span><span class="vtab-name">再接再厉</span>
                 </button>
               </div>
 
-              <div class="sfx-board-title">线上真实游戏音效原声板（8 条 MP3 · 点击即播）</div>
+              <div class="sfx-board-title">游戏原声音效（点击试听）</div>
               <div class="sfx-grid">
-                <button class="sfx-pill" data-mp3="bet">🔊 下注 bet</button>
-                <button class="sfx-pill" data-mp3="spend-coin">🔊 消耗金币</button>
-                <button class="sfx-pill" data-mp3="flash-fast">🔊 中奖快速闪动</button>
-                <button class="sfx-pill" data-mp3="spin-layer">🔊 转动时叠加</button>
-                <button class="sfx-pill" data-mp3="coin-burst">🔊 金币爆炸</button>
-                <button class="sfx-pill" data-mp3="coin-rain">🔊 金币洒落</button>
-                <button class="sfx-pill" data-mp3="fireball">🔊 火球爆炸</button>
-                <button class="sfx-pill" data-mp3="victory">🔊 正确胜利成功</button>
+                <button class="sfx-pill" data-mp3="bet">下注</button>
+                <button class="sfx-pill" data-mp3="spend-coin">消耗金币</button>
+                <button class="sfx-pill" data-mp3="flash-fast">中奖闪动</button>
+                <button class="sfx-pill" data-mp3="spin-layer">转动叠加</button>
+                <button class="sfx-pill" data-mp3="coin-burst">金币爆炸</button>
+                <button class="sfx-pill" data-mp3="coin-rain">金币洒落</button>
+                <button class="sfx-pill" data-mp3="fireball">火球爆炸</button>
+                <button class="sfx-pill" data-mp3="victory">胜利欢呼</button>
               </div>
             </div>
           </div>
@@ -1146,26 +1132,26 @@
       <div class="container">
         <div class="reveal">
           <div class="chapter-meta">
-            <span class="chapter-num emerald">17</span>
-            <span class="chapter-tag">ACT IV · 上线验证与复盘</span>
+            <span class="chapter-num">17</span>
+            <span class="chapter-tag">上线验证与复盘</span>
           </div>
           <h2 class="chapter-title">结果如何？—— 尝鲜亮眼，直面留存课题</h2>
-          <p class="chapter-lead">MVP 上线后成功验证了用户参与度与平台变现能力；同时也通过数据拆分看清了下一阶段最关键的突破口。</p>
+          <p class="chapter-lead">初版上线后成功验证了用户参与度与平台变现能力；同时也通过数据拆分看清了下一阶段最关键的突破口。</p>
         </div>
 
         <div class="kpi-grid reveal">
           <div class="glass-card kpi-card">
-            <div class="kpi-val gold">MVP 达标</div>
+            <div class="kpi-val">初版达标</div>
             <div class="kpi-label">累计下注量级验证通过</div>
             <div class="kpi-sub">数值已脱敏 · 尝鲜期转化亮眼</div>
           </div>
           <div class="glass-card kpi-card">
-            <div class="kpi-val emerald">正向盈利</div>
+            <div class="kpi-val">正向盈利</div>
             <div class="kpi-label">去反奖后稳定利润贡献</div>
             <div class="kpi-sub">数值已脱敏 · 商业闭环跑通</div>
           </div>
           <div class="glass-card kpi-card">
-            <div class="kpi-val azure">74% ~ 75%</div>
+            <div class="kpi-val">74% ~ 75%</div>
             <div class="kpi-label">进房渗透率持续稳定</div>
             <div class="kpi-sub">大盘流量稳健 · 入口曝光健康</div>
           </div>
@@ -1182,7 +1168,7 @@
               <h4>上线两周相对趋势（首日 = 100 指数化 · 已脱敏）</h4>
               <div class="chart-legend">
                 <span><i class="legend-dot" style="background:#38bdf8;"></i>下注额指数</span>
-                <span><i class="legend-dot" style="background:#fbbf24;"></i>下注 UV 指数</span>
+                <span><i class="legend-dot" style="background:#fbbf24;"></i>下注人数指数</span>
               </div>
             </div>
             <div id="bi-chart-container"></div>
@@ -1190,30 +1176,30 @@
 
           <div class="glass-card chart-card">
             <div class="chart-head">
-              <h4>全球化区域验证 · MECA 大区占比 68.9%</h4>
+              <h4>全球化区域验证 · 中东北非大区占比 68.9%</h4>
             </div>
-            <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;">
-              前期「去地区特征、强全球包容性」视觉策略获市场印证，核心玩家高度集中在中东/北非大区，尤受 <strong>沙特 (SA)</strong> 玩家青睐（人均下注指数居首位）。
+            <p style="font-size:12.5px;color:rgba(255,255,255,0.68);margin-bottom:14px;">
+              前期「去地区特征、强全球包容性」视觉策略获市场印证，核心玩家高度集中在中东北非区域，尤受<strong>沙特</strong>玩家青睐（人均下注指数居首位）。
             </p>
             <div class="region-bars">
               <div>
-                <div class="region-row-head"><strong>SA 沙特</strong><span>相对贡献 100 · 人均最高</span></div>
+                <div class="region-row-head"><strong>沙特</strong><span>相对贡献 100 · 人均最高</span></div>
                 <div class="region-track"><div class="region-fill" style="width:100%;"></div></div>
               </div>
               <div>
-                <div class="region-row-head"><strong>IQ 伊拉克</strong><span>相对贡献 70</span></div>
+                <div class="region-row-head"><strong>伊拉克</strong><span>相对贡献 70</span></div>
                 <div class="region-track"><div class="region-fill" style="width:70%;"></div></div>
               </div>
               <div>
-                <div class="region-row-head"><strong>EG 埃及</strong><span>相对贡献 42</span></div>
+                <div class="region-row-head"><strong>埃及</strong><span>相对贡献 42</span></div>
                 <div class="region-track"><div class="region-fill" style="width:42%;"></div></div>
               </div>
               <div>
-                <div class="region-row-head"><strong>YE 也门</strong><span>相对贡献 31 · 高深度玩家</span></div>
+                <div class="region-row-head"><strong>也门</strong><span>相对贡献 31 · 高深度玩家</span></div>
                 <div class="region-track"><div class="region-fill" style="width:31%;"></div></div>
               </div>
               <div>
-                <div class="region-row-head"><strong>SY 叙利亚 / KW 科威特</strong><span>相对贡献 18 / 11</span></div>
+                <div class="region-row-head"><strong>叙利亚 / 科威特</strong><span>相对贡献 18 / 11</span></div>
                 <div class="region-track"><div class="region-fill" style="width:18%;"></div></div>
               </div>
             </div>
@@ -1224,11 +1210,11 @@
           <div style="display:flex;align-items:center;gap:18px;flex:1;min-width:280px;">
             <img src="./img/game/merchant-sad.png" alt="沮丧商人" class="ip-guide-avatar" style="width:118px;margin:-26px 4px -18px -8px;" />
             <p>
-              <strong>冷静归因与 2.0 方向：</strong>进房渗透率稳定在 74%~75%，但两周内下注 UV 衰减约 61%——核心并非用户流失，而是<strong>长线留存激励不足</strong>。留下的 27.7% 玩家越玩越深（人均 7.2 → 9.3 轮），2.0 将补齐中长期收集、连胜社交与更多航行随机事件。
+              <strong>冷静归因与 2.0 方向：</strong>进房渗透率稳定在 74%~75%，但两周内下注人数衰减约 61%——核心并非用户流失，而是<strong>长线留存激励不足</strong>。留下的 27.7% 玩家越玩越深（人均 7.2 → 9.3 轮），2.0 将补齐中长期收集、连胜社交与更多航行随机事件。
             </p>
           </div>
           <div class="ip-bubble game-white" style="max-width:240px;">
-            <div class="ip-line">Better luck next time… 2.0 我们把留存拉满！</div>
+            <div class="ip-line">2.0 我们一起把长线留存拉满！</div>
           </div>
         </div>
       </div>
@@ -1247,11 +1233,11 @@
     <button class="modal-close" id="overview-close" aria-label="关闭">✕</button>
     <div class="overview-panel">
       <h3 style="font-size:20px;font-weight:800;">航海游戏 1.0 · 全篇章节总览</h3>
-      <p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">点击任意章节立即跳转 · 快捷键：↑ / ↓ 切章，M 开关声场，G 目录，Esc 关闭</p>
+      <p style="font-size:13px;color:rgba(255,255,255,0.62);margin-top:4px;">点击任意章节立即跳转 · 快捷键：↑ / ↓ 切章，M 开关声场，G 目录，Esc 关闭</p>
       <div class="overview-grid" id="overview-grid"></div>
     </div>
   </div>
 
-  <script src="./app.js?v=2.4"></script>
+  <script src="./app.js?v=2.5"></script>
 </body>
 </html>
