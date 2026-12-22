@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Lilita+One&family=Noto+Sans+SC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=2.3" />
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 </head>
@@ -82,7 +82,16 @@
 
       <div class="container hero-grid">
         <div class="reveal">
-          <img src="./img/game/logo.png" alt="Port Market" class="hero-logo-img" />
+          <div class="hero-voyage-badge">
+            <span class="hero-voyage-icons">
+              <img src="./img/game/icon-crate.png" alt="装货" />
+              <span class="hero-voyage-sep">→</span>
+              <img src="./img/game/icon-ship.png" alt="航行" />
+              <span class="hero-voyage-sep">→</span>
+              <img src="./img/game/icon-chest.png" alt="开奖" />
+            </span>
+            <span class="hero-voyage-label">XENA LIVE · 房间常驻玩法</span>
+          </div>
           <h1 class="hero-title">航海游戏 1.0</h1>
           <p class="hero-subtitle">
             从 0 到 1 打造 Xena 房间常驻轻互动游戏 MVP。
@@ -98,6 +107,15 @@
             <button class="btn-ghost" data-jump="ch-18">
               <span>实机试玩与视频</span>
             </button>
+          </div>
+
+          <!-- IP Guide 01: Captain Welcome -->
+          <div class="ip-guide" data-ip-lines="欢迎登船！今天由我带你从 0 到 1 复盘 Port Market。|这趟航程分四幕：启航定调、峰终破题、框架减负、上线复盘。|小提示：点击全站任意图片都可以直接放大细看哦！">
+            <img src="./img/game/captain.png" alt="船长" class="ip-guide-avatar" />
+            <div class="ip-bubble gold">
+              <div class="ip-name">CAPTAIN · 领航船长</div>
+              <div class="ip-line">欢迎登船！今天由我带你从 0 到 1 复盘 Port Market。</div>
+            </div>
           </div>
         </div>
 
@@ -339,6 +357,15 @@
                 ↑ 在航行阶段叠加突发天气与市场事件，触发赔率实时涨跌，极大<strong style="color:#fef08a;">提升游戏趣味性</strong>与房间讨论感。
               </p>
             </div>
+
+            <!-- IP Guide 02: Sailor Storm Alert -->
+            <div class="ip-guide" style="margin-top:4px;" data-ip-lines="报告船长！前方突发风暴，港口抢购订单涌入，倍率正在剧烈波动！|正是这一步「倍率变化」，把平淡的等待变成了全房尖叫的高潮。">
+              <img src="./img/game/sailor.png" alt="水手" class="ip-guide-avatar" />
+              <div class="ip-bubble">
+                <div class="ip-name">SAILOR · 瞭望水手</div>
+                <div class="ip-line">报告船长！前方突发风暴，港口抢购订单涌入，倍率正在剧烈波动！</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -524,10 +551,13 @@
 
         <div class="glass-card emotion-stage reveal">
           <div class="emotion-head">
-            <div class="emotion-status" id="emotion-status">当前节点：<strong>01 等待打开</strong> — 冷启动 4s，用大航海主视觉建立第一眼期待</div>
+            <div class="emo-host-wrap">
+              <img src="./img/game/captain.png" alt="IP 领航员" class="emo-host-avatar" id="emo-host-avatar" />
+              <div class="emotion-status" id="emotion-status">当前节点：<strong>01 等待打开</strong> — 冷启动 4s，用大航海主视觉建立第一眼期待</div>
+            </div>
             <button class="play-sim-btn" id="play-emo-sim">
               <span>▶</span>
-              <span id="sim-btn-text">模拟单局情绪演进（含实机音效 & 金币爆发）</span>
+              <span id="sim-btn-text">模拟单局情绪演进</span>
             </button>
           </div>
 
@@ -1024,10 +1054,14 @@
                 <img src="./img/game/icon-ship.png" alt="" style="width:20px;height:20px;object-fit:contain;" />
                 <span>起航波动 & 到港开奖</span>
               </button>
-              <button class="hud-btn" id="sim-burst-btn" title="直接触发中奖爆金光特效">爆金光演示</button>
+              <button class="hud-btn" id="sim-lose-btn" title="展示未中奖时的温和情绪安抚">未中奖态</button>
+              <button class="hud-btn" id="sim-burst-btn" title="直接触发中奖爆金光特效">爆金光</button>
             </div>
 
-            <div class="sim-banner" id="sim-banner">点击水果下注（-1,000），再点起航体验风暴倍率涨跌与开奖爆金</div>
+            <div class="sim-merchant-row" id="sim-merchant-row">
+              <img src="./img/game/merchant.png" alt="港口商人" class="sim-merchant-img" id="sim-merchant-img" />
+              <div class="sim-merchant-text" id="sim-banner">港口商人已就位：点击水果下注（-1,000），起航体验完整视听闭环！</div>
+            </div>
           </div>
 
           <!-- Figma Spec & Lilita One Typography -->
@@ -1187,10 +1221,15 @@
         </div>
 
         <div class="glass-card insight-footer reveal">
-          <p>
-            <strong>冷静归因与下一步思考：</strong>大盘进房渗透率始终稳定在 74%~75%，但上线两周内下注 UV 较初期衰减约 61%。核心问题并非用户离开平台，而是<strong>长线留存与复玩激励不足</strong>——留下的 27.7% 核心玩家越玩越深（人均参与轮次从 7.2 升至 9.3 轮），2.0 阶段应围绕「中长期成长收集、连胜/社交排行与更丰富的航行随机事件」承接尝鲜流量。
-          </p>
-          <span class="role-chip" style="border-color:rgba(16,185,129,0.4);color:#6ee7b7;">公开展示版 · 绝对经营数据已脱敏</span>
+          <div style="display:flex;align-items:center;gap:18px;flex:1;min-width:280px;">
+            <img src="./img/game/merchant-sad.png" alt="沮丧商人" class="ip-guide-avatar" style="width:70px;animation:none;" />
+            <p>
+              <strong>冷静归因与 2.0 方向：</strong>进房渗透率稳定在 74%~75%，但两周内下注 UV 衰减约 61%——核心并非用户流失，而是<strong>长线留存激励不足</strong>。留下的 27.7% 玩家越玩越深（人均 7.2 → 9.3 轮），2.0 将补齐中长期收集、连胜社交与更多航行随机事件。
+            </p>
+          </div>
+          <div class="ip-bubble game-white" style="max-width:240px;">
+            <div class="ip-line">Better luck next time… 2.0 我们把留存拉满！</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1212,6 +1251,6 @@
     </div>
   </div>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=2.3"></script>
 </body>
 </html>

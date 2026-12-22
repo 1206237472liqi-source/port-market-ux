@@ -573,16 +573,17 @@
   // 9. 60s EMOTION CURVE + COMPLETE VIDEO-EXTRACTED STAGE AUDIO (Chapter 11)
   // ------------------------------------------------------------------------
   const emoData = [
-    { x: 90,  y: 175, sfx: null,    freq: 329.63, weather: 'harbor', text: '<strong>01 等待打开</strong> — 冷启动 4s，用大航海主视觉建立第一眼期待' },
-    { x: 270, y: 140, sfx: 'emo-02', freq: 349.23, weather: 'harbor', text: '<strong>02 首次进入 · 新鲜感</strong> — 25s 装货下注（播放实机港湾与下注完整原声）' },
-    { x: 450, y: 148, sfx: 'emo-03', freq: 392.00, weather: 'harbor', text: '<strong>03 下注后等待</strong> — 货船离港起航（播放实机航行海浪原声）' },
-    { x: 630, y: 96,  sfx: 'emo-04', freq: 440.00, weather: 'storm',  text: '<strong>04 情绪逐渐爬坡（小高峰）</strong> — 5s 航行突发风暴与倍率波动（播放实机事件原声）' },
-    { x: 810, y: 120, sfx: 'emo-05', freq: 493.88, weather: 'dusk',   text: '<strong>05 悬念揭晓前</strong> — 6s 黄昏到港抽奖（播放完整转动叠加 + 快速闪动悬念原声）' },
-    { x: 1000,y: 34,  sfx: 'emo-06', freq: 659.25, weather: 'dusk',   text: '<strong>06 中奖情绪快速释放（峰值 + 终值）</strong> — 8s 暖金光效与完整胜利金币爆发原声！' }
+    { x: 90,  y: 175, sfx: null,     host: './img/game/captain.png',  freq: 329.63, weather: 'harbor', text: '<strong>01 等待打开</strong> — 冷启动 4s，用大航海主视觉建立第一眼期待' },
+    { x: 270, y: 140, sfx: 'emo-02', host: './img/game/captain.png',  freq: 349.23, weather: 'harbor', text: '<strong>02 首次进入 · 新鲜感</strong> — 25s 装货下注（播放实机港湾与下注完整原声）' },
+    { x: 450, y: 148, sfx: 'emo-03', host: './img/game/sailor.png',   freq: 392.00, weather: 'harbor', text: '<strong>03 下注后等待</strong> — 货船离港起航（播放实机航行海浪原声）' },
+    { x: 630, y: 96,  sfx: 'emo-04', host: './img/game/sailor.png',   freq: 440.00, weather: 'storm',  text: '<strong>04 情绪逐渐爬坡（小高峰）</strong> — 5s 航行突发风暴与倍率波动（播放实机事件原声）' },
+    { x: 810, y: 120, sfx: 'emo-05', host: './img/game/merchant.png', freq: 493.88, weather: 'dusk',   text: '<strong>05 悬念揭晓前</strong> — 6s 黄昏到港抽奖（播放完整转动叠加 + 快速闪动悬念原声）' },
+    { x: 1000,y: 34,  sfx: 'emo-06', host: './img/game/merchant.png', freq: 659.25, weather: 'dusk',   text: '<strong>06 中奖情绪快速释放（峰值 + 终值）</strong> — 8s 暖金光效与完整胜利金币爆发原声！' }
   ];
 
   const emoRing = document.getElementById('emo-active-ring');
   const emoStatus = document.getElementById('emotion-status');
+  const emoHostAvatar = document.getElementById('emo-host-avatar');
   const emoScreens = Array.from(document.querySelectorAll('.emo-screen-card'));
   const loopSteps = Array.from(document.querySelectorAll('.loop-step'));
 
@@ -592,6 +593,13 @@
     emoRing.setAttribute('cx', d.x);
     emoRing.setAttribute('cy', d.y);
     emoStatus.innerHTML = `当前节点：${d.text}`;
+    if (emoHostAvatar && d.host) {
+      emoHostAvatar.src = d.host;
+      emoHostAvatar.classList.remove('pop');
+      void emoHostAvatar.offsetWidth;
+      emoHostAvatar.classList.add('pop');
+      setTimeout(() => emoHostAvatar.classList.remove('pop'), 380);
+    }
     emoScreens.forEach((c) => c.classList.toggle('active', Number(c.dataset.emo) === idx));
     loopSteps.forEach((s) => s.classList.toggle('active', Number(s.dataset.emo) === idx));
     setWeather(d.weather);
@@ -711,8 +719,16 @@
   const balanceEl = document.getElementById('sim-balance');
   const phaseEl = document.getElementById('sim-phase');
   const bannerEl = document.getElementById('sim-banner');
+  const merchantRowEl = document.getElementById('sim-merchant-row');
+  const merchantImgEl = document.getElementById('sim-merchant-img');
   const fruitBtns = Array.from(document.querySelectorAll('#sim-fruit-grid .pm-btn'));
   const sailBtn = document.getElementById('sim-sail-btn');
+
+  function setMerchantState(mode, msg) {
+    if (merchantRowEl) merchantRowEl.className = `sim-merchant-row ${mode}`;
+    if (merchantImgEl) merchantImgEl.src = mode === 'lose' ? './img/game/merchant-sad.png' : './img/game/merchant.png';
+    if (bannerEl) bannerEl.textContent = msg;
+  }
 
   function updateBalanceUI() {
     balanceEl.textContent = simBalance.toLocaleString();
@@ -740,9 +756,8 @@
       btn.appendChild(pop);
       setTimeout(() => pop.remove(), 860);
 
-      phaseEl.textContent = '已装货 · 点击「起航开奖」';
-      bannerEl.className = 'sim-banner';
-      bannerEl.textContent = `已押注 ${(simBets.reduce((a, b) => a + b, 0)).toLocaleString()} 金币，可继续加注或直接起航体验倍率波动！`;
+      phaseEl.textContent = '已装货 · 点击起航';
+      setMerchantState('', `已押注 ${(simBets.reduce((a, b) => a + b, 0)).toLocaleString()} 金币，可继续加注或直接起航！`);
     });
   });
 
@@ -750,9 +765,8 @@
     fruitBtns[winIdx].classList.add('winner-glow');
     simBalance += payout;
     updateBalanceUI();
-    phaseEl.textContent = 'CONGRATULATIONS · 峰终释放！';
-    bannerEl.className = 'sim-banner win';
-    bannerEl.textContent = `🎉 CONGRATULATIONS! 最终赔率 ${simOdds[winIdx]}X · 本轮赢得 +${payout.toLocaleString()} 金币！`;
+    phaseEl.textContent = 'CONGRATULATIONS!';
+    setMerchantState('win', `CONGRATULATIONS! 最终赔率 ${simOdds[winIdx]}X · 本轮赢得 +${payout.toLocaleString()} 金币！`);
 
     playRealMp3('coin-burst', null, 0.8);
     setTimeout(() => playRealMp3('victory', null, 0.82), 140);
@@ -761,6 +775,17 @@
     const cx = rect ? rect.left + rect.width / 2 : window.innerWidth * 0.5;
     const cy = rect ? rect.top + rect.height / 2 : window.innerHeight * 0.5;
     triggerGoldBurst(cx, cy, 78);
+  }
+
+  const loseBtn = document.getElementById('sim-lose-btn');
+  if (loseBtn) {
+    loseBtn.addEventListener('click', () => {
+      if (simBusy) return;
+      fruitBtns.forEach((b) => b.classList.remove('winner-glow', 'selected'));
+      phaseEl.textContent = 'KEEP IT UP · 温和缓冲';
+      setMerchantState('lose', 'Better luck next time! 没关系，商人温和安抚，清爽蓝调缓冲挫败感，无缝衔接下一轮。');
+      playSoftChime(329.63, 0.3, 'sine', 0.05);
+    });
   }
 
   const stageIcons = Array.from(document.querySelectorAll('#sim-stage-icons img'));
@@ -784,8 +809,7 @@
     setSimStage(1);
     setWeather('storm');
     phaseEl.textContent = '航行中 · 赔率实时涨跌';
-    bannerEl.className = 'sim-banner';
-    bannerEl.textContent = '风暴与港口行情触发，各货物赔率实时涨跌中...';
+    setMerchantState('', '风暴与港口行情触发，各货物赔率实时涨跌中...');
     playRealMp3('spin-layer', null, 0.72);
 
     let ticks = 0;
@@ -962,7 +986,19 @@
   const overviewModal = document.getElementById('overview-modal');
   const overviewGrid = document.getElementById('overview-grid');
 
-  // Bulletproof global delegated Lightbox for all .zoomable images & [data-zoom-src] buttons
+  // Interactive IP Guide line cycling (Captain & Sailor)
+  document.querySelectorAll('.ip-guide[data-ip-lines]').forEach((guide) => {
+    const lines = guide.dataset.ipLines.split('|');
+    let li = 0;
+    guide.addEventListener('click', () => {
+      li = (li + 1) % lines.length;
+      const lineEl = guide.querySelector('.ip-line');
+      if (lineEl) lineEl.textContent = lines[li];
+      playSoftChime(523.25 + li * 65, 0.14, 'triangle');
+    });
+  });
+
+  // Universal, zero-failure Lightbox for EVERY content showcase image on the page
   function openLightbox(src) {
     if (!src) return;
     lightboxImg.src = src;
@@ -973,20 +1009,37 @@
   document.addEventListener('click', (e) => {
     const zoomBtn = e.target.closest('[data-zoom-src]');
     if (zoomBtn) {
+      e.preventDefault();
       e.stopPropagation();
       openLightbox(zoomBtn.getAttribute('data-zoom-src'));
       return;
     }
-    const zoomImg = e.target.closest('img.zoomable');
-    if (zoomImg) {
-      e.stopPropagation();
-      openLightbox(zoomImg.currentSrc || zoomImg.src);
-      return;
-    }
+
     const actCard = e.target.closest('.act-card');
     if (actCard && actCard.dataset.bg) {
       e.stopPropagation();
       openLightbox(actCard.dataset.bg);
+      return;
+    }
+
+    const clickedImg = e.target.closest('main img');
+    if (clickedImg) {
+      // Exclude decorative icons, IP avatars, fruit icons inside buttons, and emotion cards (which select nodes first)
+      if (
+        clickedImg.closest('button') ||
+        clickedImg.closest('.ip-guide') ||
+        clickedImg.closest('.hero-voyage-badge') ||
+        clickedImg.closest('.sim-topbar') ||
+        clickedImg.closest('.sim-merchant-row') ||
+        clickedImg.closest('.emo-host-wrap') ||
+        clickedImg.closest('.emo-screen-card') ||
+        clickedImg.classList.contains('thumb-heat') ||
+        clickedImg.classList.contains('ip-guide-avatar')
+      ) {
+        return;
+      }
+      e.stopPropagation();
+      openLightbox(clickedImg.currentSrc || clickedImg.src);
     }
   });
   document.getElementById('lightbox-close').addEventListener('click', () => lightboxModal.classList.remove('open'));
